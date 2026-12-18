@@ -12,7 +12,14 @@ export function config(req:Request){
   const url=new URL(required('APP_URL'));
   if(process.env.VERCEL&&url.protocol!=='https:')throw new Failure('unavailable');
   if(!['https:','http:'].includes(url.protocol)||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw new Failure('unavailable');
-  if(req.method!=='GET' && req.headers.get('origin')!==url.origin) throw new Failure('forbidden');
+  const origin = req.headers.get('origin');
+  const allowedOrigins = new Set([url.origin]);
+  if (process.env.VERCEL_ENV === 'preview') {
+    for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]) {
+      if (host) allowedOrigins.add(`https://${host}`);
+    }
+  }
+  if (req.method !== 'GET' && (!origin || !allowedOrigins.has(origin))) throw new Failure('forbidden');
   if(mode==='demo'){
     if(process.env.VERCEL || !['localhost','127.0.0.1','[::1]'].includes(url.hostname) || req.headers.get('host')!==url.host || required('AI_MODE')!=='off') throw new Failure('forbidden');
     return {mode} as const;
