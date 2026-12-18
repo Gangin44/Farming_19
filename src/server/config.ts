@@ -33,3 +33,47 @@ export function config(req:Request){
   return {mode,endpoint,key,policy,origin:url.origin} as const;
 }
 export type LiveSettings=Extract<ReturnType<typeof config>,{mode:'live'}>;
+
+function checkUnavailable(req: Request) {
+  const mode = process.env.APP_MODE?.trim();
+  if (!mode) return 'cfg:mode_missing';
+  if (mode !== 'demo' && new URL(req.url).pathname === '/api/demo/session') return 'cfg:demo_path';
+
+  const rawUrl = process.env.APP_URL?.trim();
+  if (!rawUrl) return 'cfg:app_url_missing';
+  let url: URL;
+  try { url = new URL(rawUrl); } catch { return 'cfg:app_url_invalid'; }
+  if (process.env.VERCEL && url.protocol !== 'https:') return 'cfg:app_url_https';
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.search || url.hash || url.pathname !== '/') {
+    return 'cfg:app_url_parts';
+  }
+
+  if (mode !== 'live') return 'cfg:mode_not_live';
+  const policy = process.env.IDENTITY_POLICY ?? 'production';
+  if (policy !== 'production' && policy !== 'test_only') return 'cfg:policy_invalid';
+
+  if (policy === 'test_only') {
+    if (process.env.VERCEL_ENV === 'production') return 'cfg:test_in_prod';
+    if (process.env.ISOLATED_TEST !== 'confirmed') return 'cfg:isolated_test';
+    if (!process.env.TEST_SUPABASE_URL || !process.env.TEST_LIVEKIT_URL) return 'cfg:test_urls_missing';
+    if (process.env.TEST_SUPABASE_URL !== process.env.NEXT_PUBLIC_SUPABASE_URL) return 'cfg:supabase_url_mismatch';
+    if (process.env.TEST_LIVEKIT_URL !== process.env.LIVEKIT_URL) return 'cfg:livekit_url_mismatch';
+  }
+
+  const endpoint = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  if (!endpoint) return 'cfg:endpoint_missing';
+  try {
+    if (new URL(endpoint).protocol !== 'https:') return 'cfg:endpoint_https';
+  } catch { return 'cfg:endpoint_invalid'; }
+
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!key || !/^sb_publishable_[\w-]+$/.test(key)) return 'cfg:key_format';
+
+  return null;
+}
+
+const tag = checkUnavailable(req);
+if (tag) {
+  console.error('[config-check]', tag);
+  throw new Failure('unavailable');
+}
