@@ -5,7 +5,7 @@ import {api,Empty,Form,Row,useTask} from '@/components/ui';
 import Link from 'next/link';
 import {useSearchParams} from 'next/navigation';
 import {Resources} from './Learning';
-import {Published,FundingPreview} from './Published';
+import {Published,FundingPreview,Tuition} from './Published';
 import {useLoad} from '@/components/data';
 import type {Dashboard} from '@/server/learning';
 import {deadline} from '@/lib/support';
@@ -67,6 +67,7 @@ function Compare({data}:{data:Result}){
 function Answer({data}:{data:Result}){
   return <section className="answer" aria-label="추천 근거와 계획"><h2>{data.fallback?'조건 검색 · AI 미사용':'AI 생성 · 근거 확인'}</h2>
     <p>{data.answer}</p>
+    {data.funding?.map(c=><div key={c.id} className="entry"><Row href={c.href}>{c.label} · {c.title}</Row><p>{c.fact}</p><Reference source={c.source}/></div>)}
     {data.selected_ids.map(id=><div key={id} className="entry"><strong>{data.evidence.find(s=>s.source_id===id)?.title}</strong>
       <Reference source={data.evidence.find(s=>s.source_id===id)}/></div>)}
     {data.questions.map(q=><p key={q}>{q}</p>)}
@@ -127,6 +128,8 @@ function Explorer({profile}:{profile:Extract<Account['profile'],{goal:string}>})
     <div><div className="recLead"><Compass size={20} aria-hidden/><span>{input?.goals[0]??profile.goal} · {input?.interests[0]??profile.interests}</span>
         <a href="#recommend-goal">목표 수정</a></div>
       {data.published?<Published key={data.request_id} data={data}/>:<Compare key={data.request_id} data={data}/>}
+      {!data.published&&data.universities.some(i=>i.tuition)&&<section className="published"><h2>대학·등록금</h2>
+        <Tuition key={data.request_id} list={data.universities.filter(i=>i.tuition)} data={data}/></section>}
       {data.published&&<FundingPreview/>}
       {(!data.published||data.total>0)&&<section><h2><GraduationCap aria-hidden/> 신청 후보 {data.total}건</h2>
         {data.opportunities.map(item=><Row key={item.id} href={'/support/'+item.id}><span>{item.title}<small>{item.benefit} · {deadline(item.deadline)}</small></span></Row>)}
@@ -142,7 +145,7 @@ function Explorer({profile}:{profile:Extract<Account['profile'],{goal:string}>})
       {(!data.published||data.content.length+data.qualifications.length+data.roadmap.length>0)&&<Materials key={'materials-'+data.request_id} data={data}/>}
     </div>
     <div className="recSide">
-      {data.published&&<div className="coachPrompt"><h2>전공 선택이 어렵다면</h2>
+      {(data.published||data.universities.some(i=>i.tuition))&&<div className="coachPrompt"><h2>전공 선택이 어렵다면</h2>
         <Link className="primary" href="/recommendations?chat=1">AI 상담 시작하기</Link></div>}
       <section className="adjust"><h2><SlidersHorizontal aria-hidden size={20}/> 목표와 질문</h2>
       <p className="caption">이번 검색에만 적용됩니다. 개인정보는 입력하지 마세요.</p>

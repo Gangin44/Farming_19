@@ -25,3 +25,4 @@ supabase/.env*
 .idea/
 .vscode/
 /docs/ui-reference/
+/codex-review/

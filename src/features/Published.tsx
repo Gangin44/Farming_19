@@ -37,7 +37,7 @@ function Terms({list,data,q}:{list:Item[];data:Result;q:string}){
     {matching.length>limit&&<button onClick={()=>more(limit+10)}>학과 더 보기 ({limit}/{matching.length})</button>}
   </>;
 }
-function Tuition({list,data}:{list:Item[];data:Result}){
+export function Tuition({list,data}:{list:Item[];data:Result}){
   const [term,setTerm]=useState('');
   const [region,setRegion]=useState('');
   const [order,setOrder]=useState('');

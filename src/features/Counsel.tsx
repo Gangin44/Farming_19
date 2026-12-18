@@ -30,6 +30,8 @@ function Response({reply:r}:{reply:CounselReply}){
   return <div className="advice">
     <strong className="speaker">{r.generated?'AI 답변':r.unavailable?'AI 연결 실패 · 자료 검색 결과':'자료 검색 결과 · AI 미사용'}</strong>
     <p>{r.message}</p>
+    {r.funding?.map(c=><div className="entry" key={c.id}><Link href={c.href}>{c.title} · {c.label}</Link>
+      <p>{c.fact}</p><p className="caption">{c.source.provider} · 기준일 {c.source.as_of}</p></div>)}
     {r.cards.length>0&&<div className="talkRefs">{r.cards.map(c=><details key={c.id}>
       <summary><strong>{c.title}</strong><span>근거 보기</span></summary>
       <p>{c.fact}</p>

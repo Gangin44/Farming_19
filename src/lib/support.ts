@@ -11,8 +11,8 @@ export type Evidence={provider:string,dataset_id:string,external_id:string,sourc
 export type Notice=Evidence & {opportunity_id:string,title:string,category:string,region:string,grade_min:string,grade_max:string,eligibility:string,benefit:string,starts_on:string,ends_on:string,apply_url:string,contact?:string,continuous?:boolean,audience?:string,review?:boolean,opens_at?:string|null,closes_at?:string|null,metadata?:{agency?:string,homepage?:string,grade?:string,school_type?:string,eligibility?:string,topics?:string[],fields?:string[]}};
 export type Task={task_id:string,source_opportunity_id:string,title:string,day:string,stage:number};
 export type Alert={source_opportunity_id:string,title:string,created_at:string};
-export type Card=Notice & {archived?:boolean,sources:Evidence[],saved:boolean,status:string,candidate:boolean,questions:string[]};
-export type Results={published?:boolean,verified?:number,within_dates?:number,items:Card[],next_cursor:string|null,total:number,grade:number|null,region:string};
+export type Card=Notice & {referenceOnly?:boolean,archived?:boolean,sources:Evidence[],saved:boolean,status:string,candidate:boolean,questions:string[]};
+export type Results={references?:number,published?:boolean,verified?:number,within_dates?:number,items:Card[],next_cursor:string|null,total:number,grade:number|null,region:string};
 export function koreaDay(time:Date){return new Date(+time+32400000).toISOString().slice(0,10)}
 export function gradeNumber(value:string){
   const parsed=/^(초|중|고)(?:등학교|학교|등)?\s*([1-6])(?:학년)?$/.exec(value.trim());

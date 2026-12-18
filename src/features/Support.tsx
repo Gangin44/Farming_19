@@ -18,10 +18,11 @@ function useData<T>(path:string){
   return {data,status};
 }
 function fundingLabel(item:Card){
+  if(item.referenceOnly)return '미심사 참고 자료 · 확인 필요';
   if(item.archived)return '현재 목록에서 제외됨';
   const group=item.dataset_id==='15028252'?'대학 학자금':item.dataset_id==='15116988'?'고교 학자금':item.category;
   const status=item.review&&item.status==='추가 확인'?'자격 확인 필요':item.status;
-  return group+' · '+status;
+  return (item.review?'':'검증 완료 · ')+group+' · '+status;
 }
 function readable(value?:string){
   return value?.replace(/^[○ㅇ●•]\s*/,'').replace(/\s*[○●•]\s*/g,'\n').trim();
@@ -55,12 +56,13 @@ function Listings({query}:{query:string}){
     </form>
     <nav aria-label="지원 분류" className="filters">{['',...categories].map(c=><Link key={c} href={change('category',c)} aria-current={c===current?'true':undefined}>{c||'전체'}</Link>)}</nav>
     <div className="filters kinds">{[['saved','찜한 공고'],['candidate','신청 후보'],...(data?.published?[['current','모집 기간 내']]:[])].map(([key,label])=><Link key={key} aria-current={params.has(key)?'true':undefined} href={change(key,params.has(key)?'':'1')}>{label}</Link>)}</div>
-    {data?.published&&<>
+    {data?.references!==undefined&&<p className="referenceTip">검증 완료 공고 {data.verified}건 · 미심사 참고 자료 {data.references}건<br/>참고 자료는 학년·지역과 관계없이 표시되며 신청 후보에 포함되지 않아요.</p>}
+    {(data?.published||data?.references!==undefined)&&<>
       <div className="filters fundingScope" aria-label="자료 대상">
         {[['','전체 대상'],['school','초·중·고'],['college','대학 진학 후']].map(([id,label])=>
           <Link key={id} href={change('scope',id)} aria-current={(params.get('scope')??'')===id?'true':undefined}>{label}</Link>)}
       </div>
-      {current&&current!=='장학'&&current!=='교육비'&&<p className="referenceTip">연관된 학자금 포함</p>}
+      {data.published&&current&&current!=='장학'&&current!=='교육비'&&<p className="referenceTip">연관된 학자금 포함</p>}
       {params.has('candidate')&&<p className="referenceTip">자격과 접수처가 확인된 항목을 표시해요.</p>}
     </>}
     {status}{data&&<><p className="resultCount">{data.total.toLocaleString('ko-KR')}건{data.published?' · 모집 기간 내 '+data.within_dates?.toLocaleString('ko-KR')+'건':' · '+(data.region||'지역 미확인')+' · '+(data.grade?gradeName(data.grade):'학년 미확인')}</p>
@@ -69,9 +71,10 @@ function Listings({query}:{query:string}){
         const Icon=item.category==='장학'?GraduationCap:item.category==='복지'?HeartHandshake:item.category==='멘토링'?Users:BookOpen;
         return <article className={data.published?"notice fileNotice":"notice"} key={item.opportunity_id}>
           <Link href={`/support/${item.opportunity_id}?${query}`} prefetch={false}>{!data.published&&<span className="symbol"><Icon aria-hidden/></span>}
-            <span><small>{data.published?fundingLabel(item):item.category+' · '+item.status}</small><strong>{item.title}</strong>
-            <span>{item.continuous?'상시':`마감 ${deadline(item.ends_on)}`}</span>{data.published?<><span>{item.metadata?.agency||item.provider}</span><span className="briefBenefit">{readable(item.benefit)||'혜택 확인 필요'}</span></>:<><span>{item.eligibility||'지원 조건 미확인'}</span><span>{item.provider} · {item.source_updated_on}</span></>}</span>
-          </Link><Save item={item}/>
+            <span><small>{data.published||item.source_mode!=='demo'?fundingLabel(item):item.category+' · '+item.status}</small><strong>{item.title}</strong>
+            {item.referenceOnly?<><span>{item.metadata?.agency}</span><span>{item.provider} · 기준일 {item.source_updated_on}</span><span>현재 모집 여부·신청 자격 미확인</span></>:<>
+            <span>{item.continuous?'상시':`마감 ${deadline(item.ends_on)}`}</span>{data.published?<><span>{item.metadata?.agency||item.provider}</span><span className="briefBenefit">{readable(item.benefit)||'혜택 확인 필요'}</span></>:<><span>{item.eligibility||'지원 조건 미확인'}</span><span>{item.provider} · {item.source_updated_on}</span></>}</>}</span>
+          </Link>{!item.referenceOnly&&<Save item={item}/>}
         </article>;
       })}
       {params.has('cursor')&&<Row href={change('cursor',String(Math.max(0,Number(params.get('cursor'))-30)))}>이전 목록</Row>}
@@ -88,7 +91,8 @@ function Detail({id,query}:{id:string,query:string}){
   const {data:o,status}=useData<Card>('opportunities/'+id+'?'+query);
   const [added,setAdded]=useState(false),[sent,setSent]=useState(false);
   return <><Link href={'/support?'+query}><ChevronLeft aria-hidden/>검색 목록</Link>{status}{o&&<>
-    <div className="notice"><h2>{o.title}</h2>{(!o.archived||o.saved)&&<Save item={o}/>}</div>
+    <div className="notice"><h2>{o.title}</h2>{!o.referenceOnly&&(!o.archived||o.saved)&&<Save item={o}/>}</div>
+    {o.referenceOnly&&<p>{o.provider} · 기준일 {o.source_updated_on} · 아래 자격과 기간은 당시 자료이며 현재 모집 여부와 신청 자격은 확인이 필요합니다.</p>}
     <p className={o.candidate?'success':'badge'}>{o.source_mode==='demo'?o.category+' · '+o.status:fundingLabel(o)}</p>
     {o.metadata?.agency&&<p className="agencyName">{o.metadata.agency}</p>}
     {o.review&&<p className="libraryNote">{o.archived?'현재 공개 목록에서 제외된 자료입니다.':'장학재단에 등록된 모집 이력입니다. 접수 여부는 운영기관에서 확인하세요.'}</p>}
@@ -102,15 +106,15 @@ function Detail({id,query}:{id:string,query:string}){
       {o.candidate||o.source_mode==='demo'?<Official url={o.apply_url} label="공식 접수처 열기" demo={o.source_mode==='demo'}/>:<p>접수처 이동 보류 · {o.status}</p>}
       <p>신청은 공식 접수처에서 진행합니다.</p>
     </section>
-    {!o.archived&&<section><h2>활동으로 저장</h2><Form label="일정·로드맵에 담기" submit={async data=>{
+    {!o.referenceOnly&&!o.archived&&<section><h2>활동으로 저장</h2><Form label="일정·로드맵에 담기" submit={async data=>{
       await api('tasks',{source_opportunity_id:id,day:data.get('day'),stage:Number(data.get('stage'))});setAdded(true);
     }}><label>활동 날짜<input required type="date" name="day" defaultValue={o.status==='마감'&&o.source_mode!=='demo'?'':o.ends_on?.length>10?koreaDay(new Date(o.ends_on)):o.ends_on}/></label>
       <label>로드맵 단계<select name="stage">{steps.map((s,i)=><option value={i+1} key={s}>{s}</option>)}</select></label></Form>
       {added&&<><p role="status" className="success">활동을 저장했어요.</p><Row href="/study">일정에서 보기</Row><Row href="/roadmap">로드맵에서 보기</Row></>}
     </section>}
-    <details><summary>자료 오류 신고</summary>{sent?<p role="status">담당자 검토를 요청했어요.</p>:<Form label="수정 요청 보내기" submit={async data=>{
+    {!o.referenceOnly&&<details><summary>자료 오류 신고</summary>{sent?<p role="status">담당자 검토를 요청했어요.</p>:<Form label="수정 요청 보내기" submit={async data=>{
       await api('data_error_reports',{target_id:id,target_type:'opportunity',reason:data.get('reason')});setSent(true);
-    }}><label>수정이 필요한 내용 (개인정보 제외)<input name="reason" required minLength={2} maxLength={500}/></label></Form>}</details>
+    }}><label>수정이 필요한 내용 (개인정보 제외)<input name="reason" required minLength={2} maxLength={500}/></label></Form>}</details>}
   </>}</>;
 }
 export function Support({id}:{id?:string}){

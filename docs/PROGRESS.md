@@ -1,5 +1,10 @@
 # 이어온 개발 인계
 
+## Preview 준비 · 운영 반영 전
+
+- 0014 일자 별칭 수정. 기존 0015 DB는 [0016](../supabase/migrations/0016_funding_references.sql)만 추가. [시험 전용 계정](../supabase/preview-only.sql)은 별도 프로젝트 전용. [계약 확인](../supabase/preview-check.sql) 및 [서버 역할 API 확인](../tools/preview-check.mjs)은 담당자가 실행한다. 학생·멘토는 각자 본인인증과 목적별 동의, 멘토는 운영자 심사를 거친다.
+- `npm.cmd run data -- check` 로컬 형식 검사: 3071171 382건, 15116988 1,228건, 15028252 1,944건. 사용자 제공 DB 집계 pending 3,172 / verified 0. 미심사는 조회·상담 참고 전용. 실DB, 실인증, 모델·결제, 화상 통신, 배포는 실행하지 않았다.
+
 ## Codex 연속 검수 · 2026-12-19 KST
 
 최신 지시는 01~10 전체, 외부 호출·실DB·배포·제출 금지다. 원안 기능과 동선을 보존하고 시각 설계는 [화면 기준](DESIGN_SYSTEM.md)에 따라 개선한다. 폴더의 Cline 기존 작업과 아래 추가 작업을 분리한다.

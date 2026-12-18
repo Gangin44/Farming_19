@@ -5,6 +5,7 @@ import {cookies} from 'next/headers';
 import {z} from 'zod';
 import {Failure} from '../lib/contracts';
 import {ageCheck} from '../lib/account';
+import {requirePreview} from './preview';
 import type {LiveSettings} from './config';
 
 export function compareIdentity(payload:unknown,id:string,user:string,key:string,test:boolean,issued:number,now:Date){
@@ -32,11 +33,12 @@ export async function portone(settings:LiveSettings,user:string,input:unknown){
   if(action==='cancel')return {};
   if(!mac||mac!==sign(`${id}.${issued}`)||Date.now()-Number(issued)>600000)throw new Failure('forbidden');
   const response=await fetch(`https://api.portone.io/identity-verifications/${encodeURIComponent(id)}?storeId=${encodeURIComponent(storeId)}`,{
-    headers:{Authorization:`PortOne ${secret}`},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(60000)});
+    headers:{Authorization:`PortOne ${secret}`},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw new Failure('unavailable');
   const checked=compareIdentity(await response.json(),id,user,channelKey,settings.policy==='test_only',Number(issued),new Date());
   // Only this server-attested write receives a privileged client, never the user's cookie.
   const privileged=createClient(settings.endpoint,writer,{auth:{persistSession:false,autoRefreshToken:false}});
+  if(settings.policy==='test_only')await requirePreview(privileged);
   const {error}=await privileged.rpc('attest_identity',{uid:user,ref:id,method:checked.method,band:checked.age_band,expiry:checked.age_recheck_at});
   if(error)throw new Failure('invalid_state');
   return {verified:true};

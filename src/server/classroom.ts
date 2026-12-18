@@ -17,7 +17,9 @@ function signed(settings:Settings,lid:string,file:string,user:string,method:stri
 }
 function lk(){
  const url=process.env.LIVEKIT_URL,key=process.env.LIVEKIT_API_KEY,secret=process.env.LIVEKIT_API_SECRET;
- if(!url?.startsWith('wss://')||!key||!secret)throw new Failure('unavailable');
+ if(!url||!URL.canParse(url)||!key||!secret)throw new Failure('unavailable');
+ const endpoint=new URL(url);
+ if(endpoint.protocol!=='wss:'||endpoint.username||endpoint.password||endpoint.hash||endpoint.search)throw new Failure('unavailable');
  return {url,key,secret};
 }
 export async function closeRoom(settings:Settings,lid:unknown){
@@ -97,7 +99,7 @@ export async function classroom(store:Store,settings:Settings,req:Request,path:s
  if(part==='token'&&post&&!ref){
    z.strictObject({}).parse(body);
    const ready=await call('token',{policy:settings.mode==='demo'?'demo':settings.policy}) as {ready:boolean};
-   if(!ready.ready)throw new Failure('forbidden');
+   if(ready?.ready!==true)throw new Failure('forbidden');
    if(settings.mode==='demo')return {demo:true,recording:false};
    const {url,key,secret}=lk();
    const {roomGrant}=await import('./room-grant');

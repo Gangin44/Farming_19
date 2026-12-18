@@ -8,3 +8,7 @@ supabase/.temp/
 playwright-report/
 test-results/
 prompts/
+codex-review/
+*.log
+*.pem
+*.key

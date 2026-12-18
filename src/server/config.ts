@@ -10,6 +10,7 @@ export function config(req:Request){
   const mode=required('APP_MODE');
   if(mode!=='demo'&&new URL(req.url).pathname==='/api/demo/session')throw new Failure('not_found');
   const url=new URL(required('APP_URL'));
+  if(process.env.VERCEL&&url.protocol!=='https:')throw new Failure('unavailable');
   if(!['https:','http:'].includes(url.protocol)||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw new Failure('unavailable');
   if(req.method!=='GET' && req.headers.get('origin')!==url.origin) throw new Failure('forbidden');
   if(mode==='demo'){

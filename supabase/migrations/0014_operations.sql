@@ -56,7 +56,7 @@ revoke all on function public.lesson_action(jsonb) from public,anon;
 grant execute on function public.lesson_action(jsonb) to authenticated;
 
 create view eeon_internal.engagement as select m.match_id,m.student_id,coalesce(nullif(trim(p.member_data->>'region'),''),'미확인') area,
- (m.created_at at time zone 'Asia/Seoul')::date day,m.status,l.lesson_id is not null approved,
+ (m.created_at at time zone 'Asia/Seoul')::date AS "day",m.status,l.lesson_id is not null approved,
  case when a.certified_at is not null then floor(extract(epoch from m.ends_at-m.starts_at)/60) else 0 end minutes
  from public.matches m join public.profiles p on p.user_id=m.student_id left join public.lessons l using(match_id) left join public.mentor_activities a using(lesson_id);
 revoke all on eeon_internal.engagement from public,anon,authenticated;

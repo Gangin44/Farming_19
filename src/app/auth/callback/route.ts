@@ -2,6 +2,7 @@ import {cookies} from 'next/headers';
 import {config} from '@/server/config';
 import {recoveryTicket} from '@/server/recovery';
 import {client} from '@/server/live-auth';
+import {requirePreview} from '@/server/preview';
 import {home} from '@/lib/account';
 export const runtime='nodejs';
 export async function GET(req:Request){
@@ -16,6 +17,9 @@ export async function GET(req:Request){
     const {data,error}=await db.auth.exchangeCodeForSession(code);
     const {data:{user}}=await db.auth.getUser();
     if(error||!user)return go('/login?error=auth');
+    if(settings.policy==='test_only'){
+      try{await requirePreview(db)}catch{await db.auth.signOut({scope:'local'});return go('/login?error=auth')}
+    }
     if(params.get('flow')==='reset'&&'redirectType' in data&&data.redirectType==='recovery'&&data.session){
       const ticket=recoveryTicket(user.id,data.session.access_token,process.env.SUPABASE_SECRET_KEY);
       (await cookies()).set('eeon_recovery',ticket,{path:'/',httpOnly:true,secure:settings.origin.startsWith('https:'),sameSite:'strict',maxAge:600});

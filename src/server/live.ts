@@ -26,6 +26,7 @@ export async function live(settings:LiveSettings):Promise<Store>{
   return {
     me,
     async catalog(command){
+      if(command.op==='references')return result(await db.rpc('funding_references',{cmd:command}));
       if(command.op==='candidates')return result(await db.rpc('ai_candidates',{school_grade:command.grade,area:command.region,offset_n:command.cursor,page_size:command.limit}));
       if(command.op==='cases')return result(await db.rpc('ai_cases'));
       return result(await db.rpc('support_action',{cmd:command}));

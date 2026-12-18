@@ -3,7 +3,7 @@ import {z} from 'zod';
 import {usesPublished} from './published.mjs';
 import type {Store} from '../store';
 import {Failure,uuid} from '@/lib/contracts';
-import {categories,gradeNumber,statusFor,type Evidence,type Notice} from '@/lib/support';
+import {categories,gradeNumber,statusFor,type Evidence,type Notice,type Card} from '@/lib/support';
 
 type Item=Notice&{saved:boolean,sources:Evidence[]};
 export type Command={op:string,id?:string,query?:string,category?:string,reason?:string,day?:string,stage?:number,target_type?:string,grade?:number|null,region?:string,at?:string,cursor?:number,limit?:number,scope?:string,saved?:boolean,candidate?:boolean,onlyCurrent?:boolean};
@@ -56,8 +56,25 @@ export async function route(store:Store,req:Request,path:string[],body:unknown){
   const grade=f.grade??gradeNumber(student?.grade??'');
   const region=f.region??student?.region??'';
   const items=(rows as unknown as Item[]).map(r=>({...r,...statusFor(r,grade,region,now)}));
-  if(id){if(!items[0])throw new Failure('not_found');return items[0]}
+  const live=process.env.APP_MODE==='live'&&store.me.role==='student';
+  if(id){
+    if(items[0])return items[0];
+    if(live){
+      const page=await store.catalog({op:'references',id}) as {items:Card[]};
+      if(page.items[0])return page.items[0];
+    }
+    throw new Failure('not_found');
+  }
   const priority=(r:typeof items[number])=>r.candidate?0:r.status==='마감'?2:1;
   items.sort((a,b)=>priority(a)-priority(b)||(a.ends_on||'9999').localeCompare(b.ends_on||'9999'));
-  return {...list(items.filter(r=>(params.get('saved')!=='1'||r.saved)&&(params.get('candidate')!=='1'||r.candidate))),grade,region};
+  const filtered=items.filter(r=>(params.get('saved')!=='1'||r.saved)&&(params.get('candidate')!=='1'||r.candidate));
+  if(!live)return {...list(filtered),grade,region};
+  const scope=z.enum(['all','school','college']).parse(params.get('scope')??'all');
+  const verified=filtered.filter(r=>scope==='all'||(r.audience==='college'?'college':'school')===scope)
+    .filter(r=>params.get('current')!=='1'||['상시','오늘 마감','접수 중'].includes(r.status));
+  const pending=['saved','candidate','current'].some(k=>params.get(k)==='1')?{items:[],total:0}:
+    await store.catalog({op:'references',scope,query:f.q,category:f.category,cursor:Math.max(0,f.cursor-verified.length)}) as {items:Card[],total:number};
+  const total=verified.length+pending.total;
+  return {items:[...verified.slice(f.cursor,f.cursor+30),...pending.items].slice(0,30),total,verified:verified.length,
+    references:pending.total,next_cursor:f.cursor+30<total?String(f.cursor+30):null,grade,region};
 }

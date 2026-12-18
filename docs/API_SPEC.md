@@ -1,5 +1,10 @@
 # 이어온 API 계약
 
+## Preview 증분 (0016)
+
+학생 `GET /api/opportunities`의 live 응답에서 `verified`와 `references`는 각각 필터 후 검증 공고·미심사 자료 수다. `total`은 두 목록의 합이며 실적 지표가 아니다. 검증 공고 우선, 30건 단위로 이어지고 `scope=school|college|all`을 지원한다. 미심사는 `referenceOnly:true, review:true, candidate:false`로 상세에서도 읽기 전용이며 saved/candidate/current 필터에서 제외한다. `POST /api/consultations`의 `funding`은 검증 근거와 분리한 장학재단 이력 카드다.
+
+
 ## 01 전송 규칙
 
 `src/app/api/**/route.ts`에서 처리한다. 02부터 `/api` 접두사를 생략한다. `{match_id}`는 Next.js 폴더 `[match_id]`에 해당한다. 서버는 세션에서 사용자·역할을 확인하고 변경 요청의 Origin과 입력 형식을 검사한다. 비밀키·외부 AI 호출은 server-only다. demo는 같은 계약의 격리된 가상 데이터로 응답한다.

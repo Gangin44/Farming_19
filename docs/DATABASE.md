@@ -1,5 +1,10 @@
 # 이어온 데이터베이스 계약
 
+## Preview 증분
+
+0015 다음 0016의 `funding_references(cmd jsonb)`는 로그인한 학생에게 한국장학재단 공식 파일 15116988·15028252의 미심사 행만 지정 필드로 반환한다. 직접 SELECT 권한, 승인 상태, 검증 지표, 벡터, 추천 저장 규칙을 바꾸지 않는다. `preview-only.sql`은 마이그레이션이 아니다. 공개 가입을 차단한 전용 시험 프로젝트에만 적용한다. 인증된 사용자와 서버 역할의 PostgREST 요청에서 `preview_session_ready()`로 플래그를 확인한다. 역할 설정 권한 및 설정 재로드가 필요하다. 시험 종료 시 전용 프로젝트를 폐기하고 운영 DB로 승격하지 않는다.
+
+
 ## 01 공통 규칙
 
 - 01 적용 순서·시험 제한은 [SQL 검토 안내](../supabase/README.md)를 따른다. `student_records.share_goal`은 공유 필드 선택이고 live에는 별도 `share_goal` 및 `lesson` 목적 동의가 필요하다. `match_history`는 전이별 추가 전용이다. 비공개 Storage의 `eeon-lessons`는 수업/소유자/파일 UUID 경로만 등록한다.

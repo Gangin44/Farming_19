@@ -15,4 +15,5 @@ begin;
 \ir migrations/0013_social.sql
 \ir migrations/0014_operations.sql
 \ir migrations/0015_room_members.sql
+\ir migrations/0016_funding_references.sql
 commit;

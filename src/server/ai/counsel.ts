@@ -19,6 +19,7 @@ export function motive(question:string,previous?:Motive):Motive{
   if(/성적|시험|수학|영어|국어|점수|학습|오답|과제|문제집|복습|공부/.test(question))return '학습 계획';
   if(/다음|실습|활동|무엇부터|뭐부터|시작|해볼|해 볼|준비|로드맵/.test(question))return '다음 활동';
   if(/학과|전공|학부|비교|차이|둘 중/.test(question))return '전공 비교';
+  if(/대학교|대학/.test(question))return '진로 탐색';
   if(/진로|관심|꿈|직업|좋아|흥미|적성|대신|말고/.test(question))return '진로 탐색';
   return previous??'진로 탐색';
 }
@@ -46,13 +47,19 @@ export function counselRank<T extends Ref>(refs:T[],question:string,ctx:Context,
   }).sort((a,b)=>b.relevance-a.relevance).map(x=>x.r);
   const eligible=(r:T)=>{
     if(intent==='학자금')return ['장학','교육비','대외활동','공모전','봉사','복지','진로체험','멘토링'].includes(r.kind);
-    if(intent==='등록금')return r.kind==='대학';
+    if(intent==='등록금')return r.kind==='대학'&&(!('tuition' in r)||r.tuition===true);
+    if(intent==='진로 탐색'&&q.includes('직업'))return r.kind==='직업'||r.kind==='사례';
+    if(intent==='진로 탐색'&&q.includes('대학'))return r.kind==='대학';
     if(intent==='전공 비교')return r.kind==='학과'||r.kind==='사례';
     if(intent==='학습 계획')return r.kind==='학습자료';
     return !['지역집계','대학'].includes(r.kind);
   };
   const group=(rows:T[])=>rows.filter(eligible);
-  if(group(exact).length)return group(exact).sort((a,b)=>q.indexOf(compact(a.title))-q.indexOf(compact(b.title)));
+  if(group(exact).length){
+    const selected=group(exact);
+    return selected.filter(r=>!selected.some(other=>other.title!==r.title&&compact(other.title).includes(compact(r.title))&&!q.replace(compact(other.title),'').includes(compact(r.title))))
+      .sort((a,b)=>q.indexOf(compact(a.title))-q.indexOf(compact(b.title)));
+  }
   if(intent==='등록금')return /[가-힣]{2,}대학교/.test(question)?[]:group(prior);
   if(intent==='학자금')return group(refs).sort((a,b)=>Number(candidates.includes(b))-Number(candidates.includes(a)));
   if(group(candidates).length)return group(candidates);
@@ -149,16 +156,20 @@ export function counselReply(result:RecommendationResult,input:AiConsultationInp
     default:
       message=names?(intent==='전공 비교'&&cards.length>1?
         names+' 중에서 고르려면 각 학과의 첫 학기 과목과 졸업 작품을 비교해 보세요. 학과 이름만으로 배우는 내용까지 판단하기는 어렵습니다.':
-        '관심 분야로 찾은 전공은 '+names+'입니다. '+practice(topic)):
+        '관심 분야로 찾은 '+(cards[0].source.kind==='직업'?'직업은 ':cards[0].source.kind==='대학'?'대학은 ':'전공은 ')+names+'입니다. '+practice(topic)):
         '현재 자료에서 연결되는 전공을 찾지 못했습니다. 좋아하는 과목이나 가장 재미있게 해 본 일을 알려 주세요.';
       next=cards.length>1?'어느 쪽을 먼저 알아볼까요?':cards.length?'직접 해 볼 활동을 정해 볼까요?':'';
       if(cards.length>1)suggestions=[...cards.slice(0,2).map(c=>c.title+'부터 알아볼래'),'두 전공을 비교해 줘'];
       else if(!cards.length)suggestions=['코딩이 재미있어','그림과 디자인을 좋아해','기계에 관심 있어'];
       break;
   }
-  if(guidance&&cards.length){message=(intent==='등록금'?message+'\n':'')+guidance.action;next=guidance.follow_up}
+  if(guidance&&cards.length){message=(intent==='등록금'||intent==='학자금'?message+'\n':'')+guidance.action;next=guidance.follow_up}
   const generated=!!guidance&&cards.length>0;
-  return {intent,message,next,action,link,suggestions,cards,generated,unavailable:result.status==='unavailable',
+  if(result.funding?.length){
+    message=(cards.length?message+'\n':'')+'미심사 참고 자료는 과거 모집 이력입니다. 현재 모집 여부와 신청 자격은 운영기관 확인이 필요합니다.';
+    link=link.replace('&current=1','');
+  }
+  return {intent,message,next,action,link,suggestions,cards,funding:result.funding,generated,unavailable:result.status==='unavailable',
     focus:cards.map(c=>c.id),request_id:result.request_id};
 }
 export type CounselReply=ReturnType<typeof counselReply>;

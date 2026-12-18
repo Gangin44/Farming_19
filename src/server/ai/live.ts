@@ -3,6 +3,7 @@ import {createClient} from '@supabase/supabase-js';
 import {z} from 'zod';
 import {Failure} from '@/lib/contracts';
 import type {Store} from '../store';
+import {requirePreview} from '../preview';
 import type {LiveSettings} from '../config';
 import {provider,readSettings,EMBED,dimensions,indexChunk,type Chunk,type Ledger} from './provider';
 
@@ -19,6 +20,7 @@ export function liveProvider(store:Store,settings:LiveSettings){
   };
   const ledger:Ledger={
     async reserve(charge){
+      if(settings.policy==='test_only')await requirePreview(worker);
       const status=await call('ai_reserve',{bid:cfg.budget,uid:store.me.user_id,app_limit:cfg.limit,
         job:{...charge,messages:cfg.logging?charge.messages:null},log_enabled:cfg.logging});
       return status==='new'?'new':status==='existing'?'existing':'blocked';

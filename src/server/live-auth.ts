@@ -4,6 +4,7 @@ import {cookies} from 'next/headers';
 import {z} from 'zod';
 import {credentials,email,signup,password,publicRole} from '@/lib/account';
 import {validRecovery} from './recovery';
+import {requirePreview} from './preview';
 import {Failure} from '@/lib/contracts';
 import type {LiveSettings} from './config';
 
@@ -14,6 +15,7 @@ export async function client(settings:LiveSettings){
   }}});
 }
 export async function liveAuth(settings:LiveSettings,op:string,body:unknown){
+  if(settings.policy==='test_only'&&['signup','enroll'].includes(op))throw new Failure('forbidden');
   const db=await client(settings);
   const jar=await cookies();
   const callback=settings.origin+'/auth/callback';
@@ -59,6 +61,9 @@ export async function liveAuth(settings:LiveSettings,op:string,body:unknown){
   }
   const {data:{user}}=await db.auth.getUser();
   if(!user)throw new Failure('unauthenticated');
+  if(settings.policy==='test_only'){
+    try{await requirePreview(db)}catch(e){await db.auth.signOut({scope:'local'});throw e}
+  }
   if(op==='signup'||op==='enroll'){
     const input=op==='signup'?signup.parse(body):z.strictObject({role:publicRole,version:z.literal('v1'),terms:z.literal(true)}).parse(body);
     if(settings.policy!=='production'||(await db.rpc('register_member',{kind:input.role})).error)throw new Failure('forbidden');

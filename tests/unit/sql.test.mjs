@@ -2,6 +2,15 @@ import {expect,it} from 'vitest';
 import {readFileSync,readdirSync} from 'node:fs';
 
 const sql=path=>readFileSync('supabase/'+path,'utf8').replaceAll('\r\n','\n');
+it('Preview PostgREST 매개변수와 마이그레이션 선언의 정적 대조',()=>{
+  const all=readdirSync('supabase/migrations').filter(x=>x.endsWith('.sql')).sort().map(x=>sql('migrations/'+x)).join('\n');
+  const declarations=new Map([...all.matchAll(/create (?:or replace )?function public\.(\w+)\(([^)]*)\)/gi)].map(([,name,params])=>
+    [name,params?params.split(',').map(p=>p.trim().split(/\s/)[0]).sort():[]]));
+  const checks=[...sql('preview-check.sql').matchAll(/\('(\w+)','([\w,]*)','(?:authenticated|service_role)'\)/g)];
+  expect(checks.length).toBeGreaterThanOrEqual(30);
+  for(const [,fn,args] of checks)expect(declarations.get(fn),fn).toEqual(args?args.split(',').sort():[]);
+  expect(all).toContain('::date AS "day"');
+});
 it('01~04 psql 묶음은 01 전용 순서와 증분을 중복 없이 포함한다 (정적)',()=>{
   const paths=readdirSync('supabase/migrations').filter(name=>/^000[1-9]_.*\.sql$/.test(name)).sort();
   expect(paths).toHaveLength(9);
@@ -22,8 +31,8 @@ it('01~04 psql 묶음은 01 전용 순서와 증분을 중복 없이 포함한�
 });
 it('10 전체 묶음은 단계별 이력을 보존하고 입퇴장 내부 표에 직접 권한을 주지 않는다 (정적)',()=>{
  const paths=readdirSync('supabase/migrations').filter(x=>/^\d{4}_.*\.sql$/.test(x)).sort();
- expect(paths).toHaveLength(15);
- for(const [name,count] of [['review-09.sql',14],['review-10.sql',15]]){
+ expect(paths).toHaveLength(16);
+ for(const [name,count] of [['review-09.sql',14],['review-10.sql',16]]){
   const file=sql(name);
   expect([...file.matchAll(/^\\ir migrations\/(\S+)$/gm)].map(m=>m[1])).toEqual(paths.slice(0,count));
   expect(file.trim()).toMatch(/^\\set ON_ERROR_STOP on\nbegin;[\s\S]*commit;$/);
