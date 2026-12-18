@@ -1,0 +1,10 @@
+.env
+.env.*
+private/
+data/inbox/
+artifacts/
+supabase/.temp/
+*.sqlite*
+playwright-report/
+test-results/
+prompts/

@@ -1,0 +1,271 @@
+/* Web and mobile use a shared type scale. Installed Korean fonts keep the demo offline. */
+:root{--line:#e5e8ed;--edge:#c5cbd6}
+body{font-size:15px;font-weight:400;line-height:1.65;letter-spacing:-.025em;text-rendering:optimizeLegibility}
+button,a,input,select,textarea,summary,label{letter-spacing:inherit}
+h1,h2,h3,.brand{line-height:1.38;letter-spacing:-.042em}
+h1{font-size:25px;font-weight:750}h2{font-size:19px;font-weight:700}h3{font-size:17px}
+button,.primary{border-radius:6px}
+input,select,textarea{border-color:var(--edge);box-shadow:none;font-size:15px}
+input:hover,select:hover,textarea:hover{border-color:#919bb0}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px solid #dfdcff;outline-offset:0}
+input::placeholder,textarea::placeholder{color:#747f91}
+a:hover{color:var(--brand);background:transparent}
+button:hover:not(:disabled){background:#e9e9fb}
+.primary:hover:not(:disabled){background:#3d33b4;color:white}
+button:disabled{cursor:not-allowed}
+.brand{font-size:25px;font-weight:850;letter-spacing:-.09em}
+.shell header{margin-bottom:20px;min-height:68px;border-bottom:1px solid var(--line)}
+.headerTools{display:flex;align-items:center;gap:14px;min-width:0}
+.headerTools .mode{margin:0;line-height:1.55;font-size:12px;color:var(--muted);text-align:right;font-weight:400}
+.headerTools .bell{color:var(--ink);margin-right:-8px}
+.headerTools>a{flex:none}
+.row{font-weight:500;line-height:1.55;gap:16px}
+.row svg{color:#8991a2;width:17px;height:17px}
+.row:hover svg{color:var(--brand)}
+.sectionHead{margin-bottom:10px}
+.sectionHead>a{font-size:14px;font-weight:550}
+.caption,.resultCount,.libraryNote{font-size:14px;line-height:1.6}
+.badge,.error,.success{border-radius:4px}
+.tint{border-radius:8px}
+.narrow{max-width:486px}
+.loginPage .mode{margin-bottom:8px}
+.loginPage>button{background:white;border:1px solid var(--edge);color:var(--ink)}
+.loginPage fieldset{margin:22px 0 12px}
+.loginPage>.choices{margin:4px 0;justify-content:center;gap:26px}
+.loginPage>.choices a{font-size:14px;font-weight:500;color:var(--muted)}
+.loginPage>.row{border-top:1px solid var(--line);font-weight:650}
+.loginPage section{margin-top:22px}
+.loginPage section h2{font-size:16px}
+.loginPage section .choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.loginPage section button{padding:8px 0;font-size:14px;min-height:44px}
+.shell main>h1,.homeMain>h1{margin:0 0 20px}
+.homegrid{align-items:start}
+.homegrid section{margin:26px 0 0}
+.homegrid .sectionHead h2{margin:0}
+.homegrid .goal{border-radius:12px;display:flex;align-items:center;background:#5045ca;color:white;min-height:162px;padding:20px 24px;margin:0}
+.homegrid .goal:hover{background:#463bc0}
+.goal div{max-width:68%}
+.goal strong,.goal strong:first-of-type{font-size:26px;letter-spacing:-.045em;font-weight:750;line-height:1.4;margin:3px 0}
+.goal .person{right:4%;max-height:92%;width:33%}
+.goal span{color:#efeeff;font-size:14px}
+.goal .goalAction{display:flex;align-items:center;color:#fff;gap:8px;margin-top:15px;font-weight:650}
+.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:8px 0;background:#f6f7fa;border-radius:8px}
+.categories a{font-size:14px;font-weight:550;line-height:1.5;padding:6px 0;gap:6px;position:relative}
+.categories a+a:before{content:"";position:absolute;left:0;width:1px;height:48%;background:#dfe3ec;top:26%}
+.categories a:hover{color:var(--brand)}
+.categories svg{color:var(--brand)}
+.homeRoad .progressLink{min-height:88px;padding:6px 0}
+.homeRoad .progressLink strong{font-size:23px;letter-spacing:-.04em}
+.homeRoad .progressLink small{font-size:14px;font-weight:450}
+.homeRoad .rail{height:8px;border-radius:2px;margin:10px 0}
+.homeRoad .rail i{border-radius:2px}
+.stageLabels{display:flex;justify-content:space-between;gap:5px;margin-top:14px;color:var(--muted);font-size:13px}
+.stageLabels [aria-current]{font-weight:700;color:var(--brand)}
+.homeReview,.homeAside>section+section{border-top:1px solid var(--line);padding-top:20px}
+.homeReview p{margin:4px 0;font-size:14px}
+.relatedFields{display:flex;flex-wrap:wrap;gap:4px 24px}
+.homeAside .todayBlock{margin-top:0}
+.homeAside .sectionHead small{color:var(--muted);font-size:14px}
+.todayBlock>p,.fundingList .caption{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.todayBlock>.row:last-child{color:var(--brand);font-weight:550;border:none;padding:6px 0;min-height:44px}
+.homeAside .row:last-child,.fundingList .row:last-child{border-bottom:none}
+.homeAside>.homeQuick{margin-top:16px}
+.homeQuick h2{margin-bottom:4px}
+.homeQuick .row{min-height:46px;padding:9px 0}
+.fundingTitle{font-weight:650}
+.fundingList .row{padding-block:13px}
+.fundingTitle small{font-size:13px;color:var(--muted)}
+.recommend .published{margin:0;padding:0}
+.published .recTabs button{font-size:15px}
+.published .libraryNote{margin:6px 0 14px;padding:0;background:none;border:0;color:var(--muted)}
+.published .fieldEntry{padding:4px 0}
+.published .fieldEntry summary{min-height:52px}
+.published .fieldEntry summary small{font-size:13px;margin-left:auto;color:var(--muted)}
+.published .fieldEntry summary strong{color:var(--ink);font-size:16px}
+.published .fieldEntry[open] summary strong{color:var(--brand)}
+.published .fieldEntry .row{min-height:46px;padding-block:9px}
+.published .fieldEntry .caption{margin:14px 0 4px}
+.published .feeRow strong{font-size:16px}
+.recLead{font-weight:550}
+.adjust .caption{margin-bottom:8px}
+.adjust fieldset{gap:12px;margin:14px 0 0}
+.adjust .row{font-size:14px}
+.recommend .adjust h2{font-size:19px}
+.recommend .adjust h2 svg,.recommend .recLead svg{display:none}
+.recommend .adjust input,.recommend .adjust select{min-height:44px}
+.support .fileNotice strong{font-size:18px}
+.support .fileNotice .briefBenefit{font-size:14px;color:var(--muted)}
+.support .referenceTip{margin:10px 0 0;color:var(--muted)}
+.support .filters a{font-weight:550}
+@media screen and (min-width:1024px){
+ :root{--gap:36px}
+ .shell{max-width:1192px;column-gap:44px}
+ .shell header{height:76px;margin-bottom:36px}
+ .shell main>h1,.homeMain>h1{font-size:29px;margin-bottom:24px}
+ .studentShell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:76px auto;row-gap:36px}
+ .studentShell header,.studentShell .tabs{grid-area:1/1;margin:0}
+ .studentShell header:before{content:"";position:absolute;left:0;right:0;top:75px;border-bottom:1px solid var(--line);pointer-events:none}
+ .studentShell header{border:0}
+ .studentShell .tabs{position:static;width:fit-content;background:transparent;align-self:stretch;align-items:stretch;margin-left:122px;flex-direction:row;gap:clamp(16px,2.6vw,38px)}
+ .studentShell .tabs a{min-height:0;padding:0 5px;border-radius:0;color:var(--muted);font-size:17px;font-weight:550}
+ .studentShell .tabs svg{display:none}
+ .studentShell .tabs a[aria-current],.studentShell .tabs a:hover{color:var(--brand);background:none;box-shadow:inset 0 -3px var(--brand);font-weight:750}
+ .studentShell main{grid-area:2/1}
+ .studentShell main:not([data-page="home"]):not([data-page="recommendations"]):not([data-page="study"]):not([data-page="analysis"]):not([data-page="roadmap"]){width:100%;max-width:960px;margin-inline:auto}
+ .studentShell .support{max-width:none}
+ .studentShell .support:has(.details){max-width:760px}
+ .workShell .worknav{border-left:1px solid var(--line);gap:2px}
+ .worknav a[aria-current]{box-shadow:inset 3px 0 var(--brand);font-weight:700;border-radius:0}
+ .workShell .worknav a{font-weight:550;font-size:15px}
+ .workShell .worknav a[aria-current]{color:var(--brand)}
+ .homegrid{grid-template-columns:minmax(0,1.68fr) minmax(334px,1fr);gap:clamp(40px,5vw,72px)}
+ .homegrid .goal{min-height:202px;padding:25px 34px}
+ .goal strong,.goal strong:first-of-type{font-size:34px}
+ .goal .person{right:5%;width:auto;height:96%}
+ .goal .goalAction{margin-top:20px}
+ .goal span{font-size:15px}
+ .homeAside{padding-left:34px;border-left:1px solid var(--line)}
+ .homeAside .todayBlock{padding-top:0}
+ .homeMain>section{margin-top:28px}
+ .homegrid h2{font-size:21px}
+ .categories{padding:12px 0}
+ .categories a{gap:10px;flex-direction:row;font-size:15px;min-height:44px}
+ .homegrid .sectionHead{margin-bottom:11px}
+ .stageLabels{font-size:14px}
+ .recommend{grid-template-columns:minmax(0,1.72fr) minmax(330px,1fr);align-items:start;gap:56px}
+ .recommend .adjust{padding:24px 26px;background:#f6f7fa;border:0;border-radius:8px}
+ .recommend .adjust>.row{padding:10px 0 0;min-height:40px}
+ .recommend .adjust fieldset{max-width:100%}
+ .recommend .adjust details summary{font-size:14px}
+ .recommend .recLead{margin:0 0 8px}
+ .support .searchbox{grid-template-columns:minmax(0,1fr) 108px;gap:6px 10px}
+ .support .searchbox details{grid-column:1/-1}
+ .support .filters{gap:8px}
+ .support .filters a{font-size:15px}
+ .support .fileNotice{padding:18px 0}
+ .support .fileNotice a>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 20px;width:100%}
+ .support .fileNotice a>span>small,.support .fileNotice a>span>strong,.support .fileNotice a>span>span{grid-column:1}
+ .support .fileNotice a>span>span:first-of-type{grid-column:2;grid-row:1/3;align-self:center;font-variant-numeric:tabular-nums}
+ .columns{gap:56px}
+ .columns>div+div{padding-left:34px;border-left:1px solid var(--line)}
+}
+@media screen and (max-width:1023px){
+ .headerTools .mode{max-width:175px;font-size:11.5px;line-height:1.45}
+ .headerTools{gap:10px}
+ .shell header{min-height:62px;margin-bottom:18px}
+ .shell .mode{max-width:140px}
+ .tabs a{font-size:13px;font-weight:550}
+ .homeAside .todayBlock{padding-top:22px;margin-top:26px;border-top:1px solid var(--line)}
+ .stageLabels{font-size:12px}
+ .homegrid section{margin-top:22px}
+ .homegrid .sectionHead{margin-bottom:8px}
+ .homegrid .goal{min-height:150px;padding:16px 20px}
+ .homegrid .goal .person{width:35%}
+ .goal .goalAction{margin-top:10px}
+ .shell main>h1,.homeMain>h1{margin-bottom:16px}
+ .homeMain h1{font-size:23px}
+ input,select,textarea{font-size:16px}
+ .worknav{margin-bottom:20px}
+}
+@media(max-width:390px){
+ .categories a{font-size:13px}
+ .stageLabels{letter-spacing:-.04em;font-size:11.5px}
+ .sectionHead>a{font-size:13px}
+ .headerTools .mode{max-width:120px;font-size:11px}
+ .loginPage section button{font-size:12px}
+}
+/* One clear next action and a focused conversation. */
+.talkLink{flex:none;font-size:14px;font-weight:650;white-space:nowrap}
+.goal .goalAction{background:#fff;color:#3d32ae;min-height:42px;width:fit-content;border-radius:6px;padding:9px 16px;font-size:14px}
+.categories a{justify-content:center}
+.homeAside .todayBlock{margin-top:3px}
+.homegrid .goal .person{bottom:6px}
+.counsel{max-width:720px;margin:0 auto}
+.talkTop,.starterQuestions button,.talkLinks,.talkResult,.followups,.talkRefs summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.talkTop,.starterQuestions button,.talkRefs summary{justify-content:space-between}
+.talkTop h1{margin:0;font-size:22px}
+.talkTop button,.talkTop a{padding:6px 0;width:auto;background:none;font-size:14px}
+.talkIntro{margin:60px 0 30px}
+.talkIntro h2{font-size:30px;margin:0 0 6px}
+.talkIntro p{font-size:16px;color:var(--muted)}
+.talkIntro p strong{color:var(--ink)}
+.talkIntro p a{font-size:14px;margin-left:10px}
+.starterQuestions{border-top:1px solid var(--line);margin-top:24px}
+.starterQuestions button{color:var(--ink);text-align:left;padding:18px 8px;border-radius:0;background:transparent;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+.starterQuestions button:hover:not(:disabled){color:var(--brand);background:#f7f8fb}
+.starterQuestions svg{color:var(--brand)}
+.turn{scroll-margin-top:18px;padding:20px 0}
+.turn:focus{outline:none}
+.turn p{margin:0;white-space:pre-line;font-size:16px;color:var(--ink);line-height:1.8}
+.turn .studentAsk{margin:0 0 24px auto;max-width:84%;width:fit-content;background:var(--tint);padding:12px 18px;border-radius:14px 14px 3px 14px}
+.speaker{display:block;margin-bottom:8px;font-size:13px;color:var(--muted);font-weight:500}
+.talkRefs{margin:20px 0 6px;border-top:1px solid var(--line)}
+.talkRefs details{border-bottom:1px solid var(--line);margin:0}
+.talkRefs summary{padding:12px 0;color:var(--ink);flex-wrap:nowrap;font-size:16px}
+.talkRefs summary::before,.saveTalk summary::before,.schoolFilters summary::before{content:'+'}
+.talkRefs details[open] summary::before,.saveTalk[open] summary::before,.schoolFilters[open] summary::before{content:'−'}
+.talkRefs summary strong{flex:1;font-weight:650}
+.talkRefs summary span{font-size:13px;color:var(--brand);font-weight:500}
+.talkRefs p{font-size:15px}
+.talkRefs p.caption{font-size:14px;color:var(--muted)}
+.talkLinks{margin-bottom:10px;font-size:14px}
+.talkResult{font-size:14px;gap:8px 22px}
+.saveTalk[open]{width:100%;background:#f6f7fa;padding:12px 20px;margin:0}
+.saveTalk .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.saveTalk .pair label{min-width:0}
+.turn .askNext{margin:12px 0 0;font-weight:600}
+.followups{gap:8px;margin:0 0 14px}
+.followups button{font-size:14px;line-height:1.55;min-height:44px;width:auto;font-weight:500;border-radius:6px;border:1px solid #d4d5ef;background:white;padding:8px 12px}
+.composer{position:sticky;bottom:0;background:white;padding:10px 0 18px;z-index:2}
+.composer form{display:flex;align-items:center;border:1px solid #a7b0c3;border-radius:12px;gap:12px;padding:12px}
+.composer form:focus-within{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.composer textarea,.composer textarea:focus{border:0;outline:0;resize:vertical;padding:4px 6px;font:inherit;font-size:16px;line-height:1.6;min-height:56px;max-height:190px;width:100%;min-width:0;margin:0}
+.composer button{width:44px;height:44px;min-height:44px;flex:none;padding:8px;border-radius:50%}
+.composer button:disabled{background:#e4e6ee;color:#5e6679}
+.composer small{display:block;color:var(--muted);margin-top:12px;font-size:13px}
+@media screen and (min-width:1024px){
+ .studentShell .tabs a{flex:0 0 auto;white-space:nowrap}
+ .studentShell .tabs{margin-left:116px;width:max-content}
+ .studentShell .headerTools .mode{max-width:150px;word-break:keep-all}
+ .studentShell .headerTools{gap:22px}
+ .studentShell .headerTools .talkLink{font-size:15px}
+ .studentShell .headerTools .talkLink:before{content:"";height:18px;border-left:1px solid var(--line);margin-right:10px}
+ .studentShell main[data-page="counsel"]{padding-bottom:0}
+ .homeMain .goal{min-height:214px}
+}
+@media screen and (max-width:1023px){
+ .studentShell .headerTools .mode{max-width:126px}
+ .studentShell .talkLink{font-size:13px}
+ .studentShell .bell{width:36px}
+ .goal .goalAction{padding:8px 12px;min-height:44px}
+ .talkTop h1{font-size:20px}
+ .talkIntro{margin:28px 0 22px}.talkIntro h2{font-size:24px}
+ .starterQuestions button{font-size:15px;padding:16px 0}
+ .composer{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:8px}
+ .composer small{font-size:12px;margin-top:8px}
+ .turn p{font-size:15px}
+ .talkResult{gap:0 14px}
+}
+@media screen and (max-width:355px){
+ .headerTools{gap:6px}.studentShell .mode{max-width:95px;font-size:10px}
+ .studentShell .brand{font-size:22px}
+ .saveTalk .pair{grid-template-columns:minmax(0,1fr)}
+}
+.coachPrompt,.analysisIntro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 20px}
+.analysisIntro .lead,.coachPrompt h2{margin:0}
+.coachPrompt h2{font-size:16px;font-weight:600}
+.coachPrompt .primary{width:auto;font-size:14px;padding:10px 14px;min-height:44px}
+@media(min-width:1024px){
+ .studentShell .tabs a{align-self:stretch}
+ .studentShell .tabs{gap:clamp(18px,2.75vw,36px)}
+ .studentShell .headerTools .mode{max-width:136px}
+ .studentShell .headerTools .talkLink{white-space:nowrap}
+}
+@media(max-width:600px){
+ .goal div{max-width:66%}.goal span{font-size:13px}
+ .goal .goalAction{font-size:14px}
+}
+.headerTools .mode>span{display:block;line-height:1.55;white-space:nowrap}
+.homegrid .goal span:not(.goalAction){line-height:1.55}
+@media(max-width:355px){.studentShell .mode{max-width:none}}
+@media(min-width:1024px){.homeAside .todayBlock{margin-top:4px}}

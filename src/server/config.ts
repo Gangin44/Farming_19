@@ -1,0 +1,27 @@
+import 'server-only';
+import {Failure} from '../lib/contracts';
+
+function required(name:string){
+  const value=process.env[name]?.trim();
+  if(!value) throw new Failure('unavailable',`${name} 설정이 필요합니다. .env.example을 참고해 서버 환경에 설정하세요.`);
+  return value;
+}
+export function config(req:Request){
+  const mode=required('APP_MODE');
+  if(mode!=='demo'&&new URL(req.url).pathname==='/api/demo/session')throw new Failure('not_found');
+  const url=new URL(required('APP_URL'));
+  if(!['https:','http:'].includes(url.protocol)||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw new Failure('unavailable');
+  if(req.method!=='GET' && req.headers.get('origin')!==url.origin) throw new Failure('forbidden');
+  if(mode==='demo'){
+    if(process.env.VERCEL || !['localhost','127.0.0.1','[::1]'].includes(url.hostname) || req.headers.get('host')!==url.host || required('AI_MODE')!=='off') throw new Failure('forbidden');
+    return {mode} as const;
+  }
+  const policy=process.env.IDENTITY_POLICY??'production';
+  if(mode!=='live'||(policy!=='production'&&policy!=='test_only'))throw new Failure('unavailable');
+  if(policy==='test_only'&&(process.env.VERCEL_ENV==='production'||process.env.ISOLATED_TEST!=='confirmed'||!process.env.TEST_SUPABASE_URL||!process.env.TEST_LIVEKIT_URL||process.env.TEST_SUPABASE_URL!==process.env.NEXT_PUBLIC_SUPABASE_URL||process.env.TEST_LIVEKIT_URL!==process.env.LIVEKIT_URL))throw new Failure('unavailable');
+  const endpoint=required('NEXT_PUBLIC_SUPABASE_URL');
+  const key=required('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
+  if(!/^sb_publishable_[\w-]+$/.test(key)||new URL(endpoint).protocol!=='https:') throw new Failure('unavailable');
+  return {mode,endpoint,key,policy,origin:url.origin} as const;
+}
+export type LiveSettings=Extract<ReturnType<typeof config>,{mode:'live'}>;

@@ -1,0 +1,52 @@
+import {test,expect} from '@playwright/test';
+import {flow} from '../flow';
+import {followLesson} from '../lesson-path';
+import type {RecommendationResult} from '../../src/server/ai';
+for(const width of [375,1280])test('10 '+width+' 한 학생의 목표부터 세 역할의 재접속과 통계까지',async({browser,baseURL})=>{
+ test.setTimeout(90000);
+ const pages=await Promise.all(Array.from({length:3},()=>browser.newPage({baseURL,viewport:{width,height:840},locale:'ko-KR'})));
+ const [student]=pages,[a,m,o]=pages.map(p=>flow(p,baseURL!));
+ try{
+  const learner=await a.register(),teacher=await m.register('mentor');
+  await o.sign('O');
+  const counts=async()=> (await o.request('admin/dashboard')).counts;
+  const before=await counts();
+  await student.goto('/analysis');
+  await student.getByLabel('진로 고민').fill('웹 개발과 수학');
+  await student.getByLabel('학생부 활동 요약').fill('교내 웹 동아리');
+  await student.getByRole('button',{name:'분석 갱신'}).click();
+  await expect(student.getByText('관심 분야와 성향을 반영했어요.')).toBeVisible();
+  await a.request('study_logs',{subject:'수학',kind:'교과',day:'2026-12-17',minutes:50,score:60});
+  const first:RecommendationResult=await a.request('recommendations',{request_id:crypto.randomUUID()});
+  expect(first.cases.length).toBeGreaterThan(0);expect(first.cases.length).toBeLessThanOrEqual(5);
+  expect(first.groups[0].name).toBe('정보기술');
+  const offer=first.opportunities.find(x=>x.title.includes('디지털 진로'))!;
+  expect(offer).toBeDefined();
+  await student.goto('/recommendations');
+  await expect(student.locator('.recChosen h2')).toHaveText(first.careers[0].title);
+  const tab=student.locator('.recTabs button[aria-pressed=true]');
+  await expect(tab).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await student.locator('.recChosen summary').click();
+  await expect(student.locator('.recChosen .source')).toContainText('가상');
+  await a.screen('10-career');
+  await student.getByRole('link',{name:/디지털 진로 장학금/}).first().click();
+  await expect(student).toHaveURL(new RegExp(offer.id+'$'));
+  await student.getByRole('button',{name:/찜하기/}).click();
+  await expect(student.getByRole('button',{name:/찜 해제/})).toBeVisible();
+  await student.getByLabel('활동 날짜').fill('2027-01-03');
+  await student.getByLabel('로드맵 단계').selectOption('3');
+  await student.getByRole('button',{name:'일정·로드맵에 담기'}).click();
+  await expect(student.getByText('활동을 저장했어요.')).toBeVisible();
+  await student.evaluate(()=>scrollTo(0,0));await a.screen('10-offer');
+  const plan={goal:'웹 개발',school:'',major:'',year:2027,track:'수시',hours:1,target:90,subject:'수학'};
+  await a.request('plans',plan);
+  const initial=await a.request('home');
+  expect(initial.progress.count).toBe(6);
+  const task=initial.tasks.find((x:{generated:boolean})=>x.generated);
+  await a.request('tasks/'+task.task_id,{done:true},'PATCH');
+  await student.goto('/home');await expect(student.getByText('17%',{exact:true})).toBeVisible();await a.screen('10-home');
+  await student.goto('/roadmap');await expect(student.getByRole('link',{name:/경험 쌓기.*디지털 진로 장학금/}).first()).toBeVisible();await a.screen('10-plan');
+
+  await followLesson({pages,baseURL:baseURL!,learner,teacher,before,plan,offer,first,catalog:'examples'});
+ }finally{await Promise.all(pages.map(p=>p.close()))}
+});

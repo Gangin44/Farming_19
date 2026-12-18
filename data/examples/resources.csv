@@ -1,0 +1,5 @@
+source_mode,provider,external_id,kind,title,region,subject,description,period,value,unit,source_url,collected_on
+demo,가상지역센터,DEMO-R01,기관,새봄 청소년 진로체험실,가상시 새봄구,진로,진학 상담을 제공하는 가상 기관,,,,https://example.invalid/r/01,2026-12-18
+demo,가상지역센터,DEMO-R02,지역집계,교육 지원 기관 종사자 수,가상시 새봄구,,해당 월 종사자 합계,2026-11,6,명,https://example.invalid/r/02,2026-12-18
+demo,가상학습연구소,DEMO-R03,학습자료,일차함수 개념 익히기,전국,수학,기울기와 절편을 활용해 그래프 읽기,,,,https://example.invalid/r/03,2026-12-18
+demo,가상진로연구소,DEMO-R04,학과,컴퓨터공학,전국,정보,자료구조와 알고리즘 및 웹 프로그래밍 학습,,,,https://example.invalid/r/04,2026-12-18

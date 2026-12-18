@@ -1,0 +1,5 @@
+export const studentMenu={home:'홈',analysis:'AI 분석',recommendations:'맞춤 추천',mentors:'멘토 매칭',lessons:'상담·수업',study:'학습 관리',reports:'학습 리포트',me:'마이페이지',resumes:'이력서 관리',support:'지원정보',roadmap:'로드맵',community:'커뮤니티'};
+export const mentorMenu={mentor:'멘토 업무','mentor/lessons':'오늘 수업','mentor/requests':'신청 내역','mentor/tasks':'미평가 과제','mentor/activities':'활동 인증',me:'마이페이지'};
+export const adminMenu={admin:'통계','admin/members':'회원 관리','admin/matches':'매칭·상담','admin/imports':'공공데이터','admin/notices':'공지·문의'};
+export const stage:Record<string,string>={support:'03',analysis:'05',recommendations:'04',mentors:'06',lessons:'07',study:'05',reports:'07',resumes:'08',roadmap:'05',community:'08',notifications:'08','mentor/lessons':'07','mentor/requests':'06','mentor/tasks':'07','mentor/activities':'08',settings:'08',help:'09'};
+export const menus={student:{...studentMenu,notifications:'알림',settings:'설정',help:'문의·도움말'},mentor:{...mentorMenu,settings:'설정',help:'문의·도움말',notifications:'알림',community:'커뮤니티'},admin:{...adminMenu,me:'마이페이지'}};

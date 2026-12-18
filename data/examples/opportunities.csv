@@ -1,0 +1,7 @@
+source_mode,provider,external_id,title,category,region,grade_min,grade_max,eligibility,benefit,starts_on,ends_on,source_url,apply_url,source_updated_on,collected_on
+demo,가상교육재단,DEMO-O01,[예시] 디지털 진로 장학금,장학,전국,10,12,소프트웨어 분야 진로 계획 제출,교재비 10만 원,2026-12-01,2027-01-08,https://example.invalid/o/01,https://example.invalid/apply/01,2026-12-11,2026-12-18
+demo,가상지역센터,DEMO-O02,[예시] 겨울 수학 학습 동행,멘토링,가상시 새봄구,7,12,주 1회 온라인 활동,대학생 멘토 상담 4회,2026-12-02,2026-12-18,https://example.invalid/o/02,https://example.invalid/apply/02,2026-12-10,2026-12-18
+demo,가상교육재단,DEMO-O03,[예시] 가을 과학 탐구교실,진로체험,전국,7,12,개인 참가,탐구 수업 1회,2026-11-01,2026-12-17,https://example.invalid/o/03,https://example.invalid/apply/03,2026-11-01,2026-12-18
+demo,가상지역센터,DEMO-O04,[예시] 초등 독서 활동,대외활동,가상시 새봄구,4,6,모둠 활동,도서 토론 2회,2026-12-10,2027-01-25,https://example.invalid/o/04,https://example.invalid/apply/04,2026-12-10,2026-12-18
+demo,가상복지기관,DEMO-O05,[예시] 교육비 지원 문의,복지,전국,,,기관 확인 필요,교육비 상담,,,https://example.invalid/o/05,,2026-12-15,2026-12-18
+demo,가상교육재단,DEMO-O06,[예시] 코딩 공모전,공모전,전국,10,12,개인 참가,작품 피드백,2027-01-01,2027-01-25,https://example.invalid/o/06,https://example.invalid/apply/06,2026-12-10,2026-12-18

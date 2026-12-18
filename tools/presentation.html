@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>이어온 | 진로와 학습을 잇는 청소년 교육 플랫폼</title>
+<style>
+:root{--brand:#4c41c5;--ink:#181935;--muted:#50526c;--line:#d9dbe8;--paper:#fff;--tint:#eeedfd}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em;color:var(--ink);font:400 16px/1.58 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1800px;margin:auto}
+section{display:grid;min-height:calc(100svh - 64px);padding:4vh 6vw;gap:4vw;align-items:center;grid-template-columns:1.06fr 1fr}
+section[hidden]{display:none}
+section.cover{grid-template-columns:55% 45%;padding:0;gap:0}
+.cover article{padding-left:7vw;padding-right:3vw}
+.cover figure{background:var(--brand);align-self:stretch;justify-content:center;display:flex;align-items:center}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(74px,9.7vw,148px);letter-spacing:-.085em;line-height:1.3}
+h2{font-size:clamp(32px,3.45vw,58px);letter-spacing:-.065em;line-height:1.3}
+.cover p{font-size:clamp(23px,2.5vw,40px);font-weight:600;line-height:1.45;margin-top:.9em}
+.cover em{display:block;margin-top:4em;font-size:18px;color:var(--muted)}
+p{font-size:clamp(19px,1.84vw,32px);line-height:1.7;margin-top:1.1em}
+p+p{color:var(--muted)}
+small{display:block;font-size:clamp(14px,1.17vw,20px);color:var(--muted);margin-top:3em}
+strong{color:var(--brand)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid #ed7c17;outline-offset:3px}
+figure{display:flex;justify-content:center;align-items:center;gap:1.7vw}
+figure button{cursor:zoom-in;display:block;max-width:100%;min-width:0}
+figure img{display:block;width:auto;height:auto;max-width:100%;max-height:min(76svh,52vw);outline:1px solid var(--line);margin:auto}
+.cover figure img{max-height:78svh}
+.pair img{max-height:min(75svh,45vw)}
+section.reverse{grid-template-columns:1.04fr 1fr;background:#f7f7fd}
+section.reverse article{order:1}
+section.wide{grid-template-columns:36fr 64fr;gap:3vw;padding:4vh 4vw}
+.wide h2{font-size:clamp(28px,3vw,52px)}
+.wide p{font-size:clamp(18px,1.65vw,28px)}
+.wide img{width:100%;max-height:72svh;object-fit:contain}
+section.summary{grid-template-columns:1fr;gap:0;align-content:center}
+table{width:100%;border-collapse:collapse;margin-top:2.5em}
+td,th{border-bottom:1px solid var(--line);text-align:left;padding:.9em .5em;font-size:clamp(17px,1.55vw,26px)}
+th{padding-left:0;width:22%}td:nth-child(2){width:23%;text-align:right;padding-right:2em;color:var(--brand);font-weight:bold}
+tr:first-child{border-top:2px solid var(--ink)}h2{text-wrap:balance}p{text-wrap:pretty}strong{white-space:nowrap}
+.summary p{max-width:41em}.summary small{margin-top:2em}
+nav{height:64px;position:sticky;bottom:0;display:flex;gap:24px;align-items:center;justify-content:flex-end;padding:0 5vw;border-top:1px solid var(--line);background:white}
+nav button{color:var(--brand);font-weight:700;min-height:44px;padding:0 12px}
+nav button:disabled{color:#87879b;cursor:default}
+nav span{margin-right:auto;color:var(--muted);font-size:14px}
+dialog{padding:0;border:0;background:white;overflow:auto;max-height:96svh;max-width:96vw}
+dialog img{display:block;max-height:calc(96svh - 50px);max-width:96vw;object-fit:contain}
+dialog button{width:100%;min-height:48px;color:var(--brand);font-weight:bold}
+dialog::backdrop{background:#14152cbd}
+@media screen and (max-width:799px){
+ section,section.cover,section.reverse,section.wide{grid-template-columns:1fr;gap:28px;align-content:start;padding:30px 21px}
+ section.cover{padding:0}section.cover article{padding:36px 24px 8px}
+ .cover em{margin-top:1.4em;font-size:15px}.cover p{margin-top:10px}
+ .cover figure{padding:24px 0}.cover figure img{max-height:460px}
+ figure{gap:10px}figure img,.pair img{max-height:500px}.pair button{width:48%}
+ section.reverse article{order:0}small{margin-top:1.5em}
+ nav{position:static;padding:0 12px;gap:6px}nav span{font-size:12px}nav button{padding:0 8px}
+ th,td{display:block;border:none;font-size:17px;padding:4px 0}
+ th,td:nth-child(2){width:auto;text-align:left;padding:4px 0}
+ tr{border-bottom:1px solid var(--line);display:block;padding:12px 0}
+ table{margin-top:0}.summary small{margin-top:0}
+}
+@page{size:landscape;margin:0}
+@media print{
+ nav,dialog{display:none}section,section[hidden]{min-height:0;height:100vh;display:grid!important;break-after:page;break-inside:avoid;print-color-adjust:exact}
+ section:last-child{break-after:auto}p{font-size:17px}h2{font-size:32px}
+}
+</style>
+</head>
+<body>
+<main>
+<!-- public -->
+<section class="cover">
+ <article><h1>이어온</h1><p>진로를 정한 학생이<br>다음 수업을 찾는 곳</p><em>한국장학재단 공개 자료와 가상 학생으로 시연합니다</em></article>
+ <figure><button><img src="public-home-375" alt="웹 개발을 목표로 삼은 고등학생의 홈과 로드맵 진행률"></button></figure>
+</section>
+<section hidden>
+ <article><h2>진학을 고민하는 학생의<br>첫 등록금 비교</h2>
+  <p>웹 개발에 관심이 있는 학생이 학자금 자료에서 ‘컴퓨터공학과’를 찾고, 진학을 고려하는 두 학교의 등록금을 비교합니다.</p>
+  <p>2026년 강원대학교와 서울대학교의 연간 평균등록금 차이는 <strong>1,860,150.9원</strong>입니다. 학교 382곳을 지역과 학제에 따라 찾아볼 수 있습니다.</p>
+  <small>한국장학재단 3071171, 2026년 평균등록금<br>대학별 개설 학과와 학과별 등록금은 따로 확인해야 합니다.</small>
+ </article>
+ <figure><button><img src="public-tuition-375" alt="강원대학교와 서울대학교의 2026년 평균등록금 비교"></button></figure>
+</section>
+<section hidden class="reverse">
+ <article><h2>장학금도 미리 살펴봅니다</h2>
+ <p>학생은 영천시장학회의 해외어학연수장학금을 찜합니다. 이미 마감된 회차라 다음 모집을 확인할 날짜를 로드맵에 남깁니다.</p>
+ <p>진학 계획을 만들어도 찜한 자료와 일정이 남습니다. 학생이 활동 6개 중 1개를 마치자 진행률이 <strong>17%</strong>로 올라갔습니다.</p>
+ <small>한국장학재단 15116988, 고교 학자금<br>저장한 날짜는 학생의 개인 일정입니다. 차기 모집은 확인되지 않았습니다.</small></article>
+ <figure class="pair"><button><img src="public-detail-375" alt="해외어학연수장학금의 마감 표시와 자격 조건"></button><button><img src="public-plan-375" alt="학생이 저장한 장학금 일정과 로드맵 진행률"></button></figure>
+</section>
+<!-- end -->
+<!-- examples -->
+<section class="cover">
+ <article><h1>이어온</h1><p>진로를 정한 학생이<br>다음 수업을 찾는 곳</p><em>청소년 교육 플랫폼 시연</em></article>
+ <figure><button><img src="10-home-375" alt="학생 홈에서 웹 개발 목표와 맞춤 추천 네 가지, 로드맵 진행률을 확인하는 화면"></button></figure>
+</section>
+<section hidden>
+ <article><h2>웹 개발에 관심 있는 고1 학생</h2>
+  <p>학생은 코딩을 좋아하지만 수학에서 어떤 부분을 보완해야 할지 고민합니다. 최근 수학 점수는 <strong>60점</strong>입니다.</p>
+  <p>이어온은 비슷한 학생 사례를 최대 5건까지 비교합니다. 이 학생에게는 정보기술 직군을 먼저 제안했고, 관심 분야와 목표가 어떻게 반영됐는지도 보여줬습니다.</p>
+  <small>원안 그림 7, 8, 22<br>가상 학생의 조건 검색 결과입니다. 사례 유사도는 진로 적합 확률과 다릅니다.</small>
+ </article>
+ <figure><button><img src="10-career-375" alt="웹 개발 사례와 성취도, 성향, 관심, 목표의 유사도 및 출처"></button></figure>
+</section>
+<section hidden class="reverse">
+ <article><h2>장학금 준비도 학습 계획에</h2>
+ <p>학생은 고등학생이 신청할 수 있는 디지털 진로 장학금을 찜합니다. 자격과 접수 기간을 확인한 뒤 준비 일정을 로드맵에 넣습니다.</p>
+ <p>진학 계획을 새로 만들어도 저장한 공고가 남습니다. 학생이 활동 6개 중 첫 조사를 마치자 진행률이 <strong>17%</strong>로 바뀌었습니다.</p>
+ <small>원안 그림 6, 8, 18, 19<br>시연용 장학금입니다. 실제 신청처로 연결하지 않습니다.</small></article>
+ <figure class="pair"><button><img src="10-offer-375" alt="예시 장학금의 학년, 혜택, 접수 기간과 찜 표시"></button><button><img src="10-plan-375" alt="1개 활동을 마치고 역량 개발 단계에 진입한 로드맵"></button></figure>
+</section>
+<!-- end -->
+<section hidden>
+ <article><h2>함수를 함께 공부할 멘토</h2>
+ <p>학생이 화요일 오후 2시 수학 수업을 신청합니다. 자격 심사를 마친 멘토가 수락하고 운영자가 승인하면 두 사람의 일정에 같은 수업이 생깁니다.</p>
+ <p>학생과 멘토는 수업방에서 일차함수 그래프를 두고 이야기를 나눕니다. 멘토는 학생에게 그래프를 그려 제출하는 과제를 냅니다.</p>
+ <small>원안 그림 5, 7, 22<br>가상 학생과 멘토의 채팅과 과제는 저장됩니다. 화상 수업은 모의 입장으로 진행했습니다.</small></article>
+ <figure class="pair"><button><img src="10-request-375" alt="멘토가 받은 화요일 오후 2시 수학 수업 신청"></button><button><img src="10-lesson-375" alt="모의 수업에서 학생에게 전달된 일차함수 질문"></button></figure>
+</section>
+<section hidden class="wide">
+ <article><h2>정정한 점수가 바꾼 계획</h2>
+ <p>멘토가 제출물을 다시 확인한 뒤 75점을 73점으로 정정했습니다. 수학 리포트의 상승 폭도 15점에서 <strong>13점</strong>으로 바뀌었습니다.</p>
+ <p>학생은 두 점의 좌표를 다시 확인하라는 의견을 받았습니다. 다음 연습과 진학 계획 비교에는 정정한 점수를 씁니다.</p>
+ <small>원안 그림 7, 8, 18, 22<br>가상 사례의 점수 변화입니다. 실제 학습 효과는 측정하지 않았습니다.</small></article>
+ <figure><button><img src="10-report-1280" alt="수학 리포트의 60점과 73점, 멘토 지도 의견과 다음 연습"></button></figure>
+</section>
+<section hidden class="reverse">
+ <article><h2>한 수업에 한 번만 활동 인증</h2>
+ <p>멘토가 수업을 교육봉사로 보고하고 운영자가 승인했습니다. 멘토의 포트폴리오와 운영 통계에 <strong>60분</strong>이 각각 반영됐습니다.</p>
+ <p>세 사람이 다시 로그인한 뒤에도 같은 수업을 확인했습니다. 학생과 멘토는 정정한 점수를 볼 수 있고, 운영자는 집계 화면에서 수업 상태를 확인합니다.</p>
+ <small>원안 그림 9, 22<br>인증 시간은 승인한 일정의 길이입니다. 접속 시간은 별도로 관리합니다.</small></article>
+ <figure><button><img src="10-activity-375" alt="한 건의 교육봉사 60분을 인증받은 멘토 포트폴리오"></button></figure>
+</section>
+<section hidden class="wide">
+ <article><h2>운영자가 보는 수업 현황</h2>
+ <p>이번 수업으로 신청과 승인, 완료가 각각 1건 늘었습니다. 운영자는 같은 기간의 취소 건수와 남은 수업도 함께 확인합니다.</p>
+ <p>지역별 정책 리포트는 월간 참여 학생이 10명 이상일 때만 보여줍니다. 다음 달에 몇 건의 수업이 더 필요할지 판단할 때 씁니다.</p>
+ <small>원안 그림 9, 21, 22<br>화면은 여러 가상 계정의 누계이며 수업 증감은 동일 기간의 전후 차이입니다.</small></article>
+ <figure><button><img src="10-admin-1280" alt="운영자의 신청 기간과 지역별 매칭 및 인증 시간 통계"></button></figure>
+</section>
+<section hidden class="summary">
+ <article><h2>가상 학생 10명으로 본 추천 성능</h2>
+ <p>자동 입력을 시작한 뒤 학생 10명 모두 3분 안에 첫 직업 추천을 확인했습니다. 가정 형편에 따른 지원 필요만 달리한 두 학생은 같은 진로 후보를 같은 순서로 받았습니다.</p>
+ <table aria-label="2026년 12월 19일 로컬 검증 결과">
+  <tr><th scope="row">첫 추천 시간</th><td>@@min~@@max ms</td><td>프로필 입력부터 첫 화면 표시까지 180초 초과 @@above명</td></tr>
+  <tr><th scope="row">근거 일치</th><td>@@refs건</td><td>원문 @@distinct종과 출처, 주소, 기준일을 대조했습니다.</td></tr>
+  <tr><th scope="row">검증된 청소년 공고</th><td>0 / 1,000건</td><td>고교 학자금 @@rows15116988행은 사업과 모집 회차를 확인해야 합니다.</td></tr>
+ </table>
+ <small>이어온 로컬 통합 시험, 2026년 12월 19일. 합성 자료와 조건 검색을 사용했습니다.<br>실제 AI 응답 시간과 전문가의 직군 판정 일치율은 측정하지 않았습니다. 대학 학자금 @@rows15028252행과 평균등록금 @@rows3071171행은 청소년 공고 집계에서 제외했습니다.</small></article>
+</section>
+</main>
+<nav aria-label="발표 이동"><span>가상 계정 시연</span><button id="prev">이전</button><output aria-live="polite" id="step"></output><button id="next">다음</button></nav>
+<dialog aria-label="화면 크게 보기"><img alt=""><form method="dialog"><button>닫기</button></form></dialog>
+<script>
+const all=[...document.querySelectorAll('section')],prev=document.querySelector('#prev'),next=document.querySelector('#next'),dialog=document.querySelector('dialog');
+let i=0;
+function show(n){
+ i=Math.min(Math.max(0,n),all.length-1);
+ all.forEach((el,j)=>{el.hidden=i!==j});
+ document.querySelector('#step').value=(i+1)+' / '+all.length;
+ prev.disabled=!i;next.disabled=i===all.length-1;
+ window.scrollTo(0,0);
+}
+prev.onclick=()=>show(i-1);
+next.onclick=()=>show(i+1);
+for(const b of document.querySelectorAll('figure button')){
+ const img=b.firstElementChild;
+ b.setAttribute('aria-label',img.alt+' 확대');
+ b.onclick=()=>{const z=dialog.querySelector('img');z.src=img.src;z.alt=img.alt;dialog.showModal()};
+}
+document.addEventListener('keydown',e=>{
+ if(dialog.open||e.ctrlKey||e.metaKey||e.altKey)return;
+ const n={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:all.length-1,PageDown:i+1,PageUp:i-1}[e.key];
+ if(n!==undefined){e.preventDefault();show(n)}
+});
+let start;
+document.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!start||dialog.open)return;
+ const t=e.changedTouches[0],dx=t.clientX-start.clientX;
+ if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY))show(i+(dx<0?1:-1));
+ start=null;
+},{passive:true});
+show(0);
+</script>
+</body></html>

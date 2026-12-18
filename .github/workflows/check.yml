@@ -1,0 +1,42 @@
+name: eeon-check
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      APP_MODE: demo
+      AI_MODE: 'off'
+      APP_AI_APPROVED: 'no'
+      APP_AI_BUDGET_USD: '0'
+      APP_PROMPT_LOGGING: 'off'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run doctor -- --example
+      - run: npm run data -- demo
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: node tools/verify01.mjs
+      - run: npm run demo -- --smoke
+      - run: node tools/presentation.mjs
+      - run: npm run coverage:plan
+      - run: npm run coverage:plan -- --remaining
+      - run: node codex-review/check.mjs 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eeon-demo-${{ github.sha }}
+          path: |
+            artifacts/metrics.json
+            artifacts/presentation.html
+            artifacts/ui/codex-*.png
+          retention-days: 7
+          if-no-files-found: error
