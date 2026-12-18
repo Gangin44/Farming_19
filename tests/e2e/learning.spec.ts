@@ -54,7 +54,9 @@ for(const width of [375,1280])test('05 '+width+' 진단·자료·진학 비교·
   await screen('05-roadmap');
   await page.goto('/home');await expect(page.getByText('13%',{exact:true})).toBeVisible();
   await expect(page.getByText('직접 기록한 활동')).toBeVisible();await screen('05-home');
-  await page.getByRole('link',{name:'일차함수 개념 익히기',exact:true}).last().click();
+  // The same title in 오늘 할 일 opens the roadmap, not the study resource.
+  const materials=page.locator('section').filter({has:page.getByRole('heading',{name:'과목별 학습 자료'})});
+  await materials.getByRole('link',{name:'일차함수 개념 익히기',exact:true}).click();
   await expect(page.getByText('기울기와 절편을 활용해 그래프 읽기')).toBeVisible();
   await page.getByLabel('보완할 과목').selectOption('영어');
   await expect(page.getByText(/일치하는 자료 근거/)).toBeVisible();

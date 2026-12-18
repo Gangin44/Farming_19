@@ -22,6 +22,15 @@ if(policy==='test_only'){
  if(x.APP_MODE!=='live'||process.env.VERCEL_ENV==='production')err('test_only는 분리된 시험용 live 프로젝트에서만 사용하세요.');
  console.log('[확인] 전용 시험 DB·LiveKit 프로젝트와 사전 등록된 시험 계정만 사용하세요. 실사용자 혼용은 금지합니다.');
 }
+const previewMock=x.PREVIEW_MOCK_IDENTITY==='on';
+if(!['off','on',''].includes(x.PREVIEW_MOCK_IDENTITY??''))err('PREVIEW_MOCK_IDENTITY는 on 또는 off로 설정하세요.');
+if(previewMock){
+ if(x.APP_MODE!=='live'||policy!=='test_only'||x.ISOLATED_TEST!=='confirmed')err('모의 인증은 격리된 test_only에서만 사용하세요.');
+ if(process.env.VERCEL!=='1'||process.env.VERCEL_ENV!=='preview'||(process.env.VERCEL_TARGET_ENV??'preview')!=='preview')err('모의 인증 설정은 Vercel Preview 전용입니다.');
+ if(!x.TEST_SUPABASE_URL||x.TEST_SUPABASE_URL!==x.NEXT_PUBLIC_SUPABASE_URL||!x.TEST_LIVEKIT_URL||x.TEST_LIVEKIT_URL!==x.LIVEKIT_URL)err('시험용 Supabase 및 LiveKit 주소의 일치 여부를 확인하세요.');
+ if(!/^[a-f0-9]{64}$/.test(x.PREVIEW_MOCK_KEY??''))err('PREVIEW_MOCK_KEY 설정을 확인하세요.');
+}
+if(x.APP_MODE==='live'&&!previewMock&&x.PORTONE_APPROVED!=='yes')console.log('[확인] PORTONE_APPROVED 승인 전에는 휴대폰 본인인증이 시작되지 않습니다.');
 if(!['off','live'].includes(x.AI_MODE))err('AI_MODE = live / off');
 if(!['on','off'].includes(x.APP_PROMPT_LOGGING))err('APP_PROMPT_LOGGING = on / off');
 if(!url('APP_URL'))err('APP_URL을 확인하세요.');

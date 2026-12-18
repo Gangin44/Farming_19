@@ -23,7 +23,7 @@ function lk(){
  return {url,key,secret};
 }
 export async function closeRoom(settings:Settings,lid:unknown){
- if(!lid||settings.mode==='demo')return true;
+ if(!lid||settings.mode==='demo'||settings.previewMock)return true;
  try{
    const {url,key,secret}=lk();
    const {RoomServiceClient}=await import('livekit-server-sdk');
@@ -100,7 +100,7 @@ export async function classroom(store:Store,settings:Settings,req:Request,path:s
    z.strictObject({}).parse(body);
    const ready=await call('token',{policy:settings.mode==='demo'?'demo':settings.policy}) as {ready:boolean};
    if(ready?.ready!==true)throw new Failure('forbidden');
-   if(settings.mode==='demo')return {demo:true,recording:false};
+   if(settings.mode==='demo'||settings.previewMock)return {demo:true,recording:false};
    const {url,key,secret}=lk();
    const {roomGrant}=await import('./room-grant');
    return {token:await roomGrant(lid,uid,ready.ready,key,secret),url,recording:false,demo:false};

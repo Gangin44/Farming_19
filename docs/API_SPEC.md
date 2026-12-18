@@ -22,7 +22,8 @@
 ## 02 인증·프로필
 
 - `signup`은 email/password/role(student 또는 mentor)/terms=true/version=v1, `login`은 email/password. 로그인 ID는 이메일이다. Google `oauth`와 이메일 링크는 `/auth/callback`에서 PKCE 교환 후 신규 사용자를 `enroll`(role/terms/version)로 보낸다. `find_id`·`reset_password`는 live에서 이메일 확인, demo에서 각각 복구 코드(code)와 code+email을 쓴다. `update_password`는 복구 확인 후 password를 받는다. live는 PKCE recovery 교환에 성공한 본인 세션과 10분 이내의 서버 서명 쿠키를 함께 검증한다. demo는 새 복구 요청이 이전 티켓을 무효화한다. `logout` 후 재인증이 필요하다.
-- `GET /me`의 method, age_band, age_recheck_at, verification_status는 독립 상태다. history는 동의 시각·목적·버전·보호자 확인·철회 시각, allowed는 유효 목적 목록, profile은 profile 허용 시에만 반환한다. `consents`·`verify_guardian`·`withdraw_consent`는 purpose(profile/lesson/share_goal)와 version(v1)을 받는다. `verify_identity`는 demo만 가상 birth(YYYY-MM-DD), live는 action(start/finish/cancel)만 받는다.
+- `GET /me`의 method, age_band, age_recheck_at, verification_status는 독립 상태다. history는 동의 시각·목적·버전·보호자 확인·철회 시각, allowed는 유효 목적 목록, profile은 profile 허용 시에만 반환한다. `consents`·`verify_guardian`·`withdraw_consent`는 purpose(profile/lesson/share_goal)와 version(v1)을 받는다. `verify_identity`는 로컬 demo에서 가상 birth(YYYY-MM-DD), 포트원에서 action(start/finish/cancel)을 받는다.
+- [격리된 Preview 모의 인증](PREVIEW_MOCK.md)이 활성화되면 `GET /me`에 `previewMock: true`가 포함된다. 로그인한 초대 학생·멘토의 `POST /auth/verify_identity`는 `{"action":"mock","birth":"2010-01-01"}` 형식만 허용하며 성공 시 `{"verified":true,"method":"demo_mock"}`를 반환한다. 취소 시 요청을 보내지 않는다. 역할, UID, 인증 결과를 클라이언트가 지정할 수 없다.
 - `PATCH /me`는 학생 grade/region/interests/achievement/goal/needs, `PUT /me/mentor_profile`은 major/subjects/experience/intro/style/slots([{day:월~일,start:HH:mm,end:HH:mm}]) 전체를 받는다. `GET /mentors`는 major/subject/day로 필터링한다. `src/lib/account.ts`가 공통 입력 규약이다.
 
 - `POST /auth/{action}`은 signup, login, logout, verify_identity, find_id, reset_password, withdraw_consent를 처리한다. 가입 시 이메일·비밀번호·동의·역할을 받는다. 계정 찾기는 인증 채널로만 안내한다. SNS 인증은 Supabase Auth와 콜백을 사용한다.

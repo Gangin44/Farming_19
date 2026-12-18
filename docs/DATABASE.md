@@ -2,6 +2,10 @@
 
 ## Preview 증분
 
+기존 시연 전용 DB는 [설정 순서](PREVIEW_MOCK.md)를 따른다. `preview-only.sql`로 확인된 Auth UID 3개 또는 5개를 등록한다. 역할·환경 충돌 시 중단한다. `preview-mock.sql`은 원래의 `my_account` 및 `eligible` 검사를 보존하고 격리된 요청에만 모의 결과를 사용한다. `eeon_internal.preview_mock_config`에 서버 키의 해시, `preview_mock_checks`에 사용자별 연령대·확인 시각·만료 시각을 보관한다. 두 테이블은 클라이언트의 직접 접근을 차단한다.
+
+`preview_mock_ready()`는 PostgREST 요청의 서버 전용 헤더와 초대 계정 및 DB 격리 상태를 확인한다. `preview_mock_identity(band,expiry)`는 학생·멘토 자신의 결과만 최대 168시간 저장한다. `preview-mock-five.sql`은 2·2·1 구성에서만 다섯 건을 일괄 설정한다. 실제 `identity_checks`와 동의·멘토 승인은 수정하지 않는다. `preview-mock-disable.sql`로 키와 모의 결과를 폐기할 수 있다. 일반 가입 권한 및 격리 정책은 그대로 유지된다.
+
 0015 다음 0016의 `funding_references(cmd jsonb)`는 로그인한 학생에게 한국장학재단 공식 파일 15116988·15028252의 미심사 행만 지정 필드로 반환한다. 직접 SELECT 권한, 승인 상태, 검증 지표, 벡터, 추천 저장 규칙을 바꾸지 않는다. `preview-only.sql`은 마이그레이션이 아니다. 공개 가입을 차단한 전용 시험 프로젝트에만 적용한다. 인증된 사용자와 서버 역할의 PostgREST 요청에서 `preview_session_ready()`로 플래그를 확인한다. 역할 설정 권한 및 설정 재로드가 필요하다. 시험 종료 시 전용 프로젝트를 폐기하고 운영 DB로 승격하지 않는다.
 
 

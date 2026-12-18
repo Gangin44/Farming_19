@@ -40,13 +40,19 @@ export function ProfileForm({me,update,joining=false}:Props&{joining?:boolean}){
 declare global {interface Window {PortOne?:{requestIdentityVerification:(request:unknown)=>Promise<{code?:string}|undefined>}}}
 export function Identity({me,update,demo,returned=false}:Props&{demo:boolean,returned?:boolean}){
   const [cancel,setCancel]=useState(false);
-  return <section><h2>휴대폰 본인인증</h2>
+  const [renew,setRenew]=useState(false);
+  const mock=demo||me.previewMock;
+  const confirmed=me.previewMock&&me.method==='demo_mock';
+  return <section><h2>{me.previewMock?'모의 본인인증':'휴대폰 본인인증'}</h2>
+    {me.previewMock&&<p className="tint">시험 계정 전용입니다. 휴대폰 문자를 보내지 않으며 실제 신원이나 연령을 확인하지 않습니다.</p>}
     <p>본인인증: {me.method?({demo_mock:'모의 확인',provider_live:'실인증 확인',provider_test:'시험 채널 확인',admin_verified:'내부 검토만 완료'})[me.method]:'미확인'} · {me.age_band==='unknown'?'연령 확인 보류':me.age_band==='under14'?'만 14세 미만':'만 14세 이상'}</p>
     {me.age_recheck_at&&<p>재확인: <time dateTime={me.age_recheck_at}>{koreaTime(me.age_recheck_at)}</time></p>}
-    <Form label={cancel?'인증 다시 시도':demo?'모의 인증 확인':returned?'인증 결과 확인':'휴대폰 인증 시작'} submit={async data=>{
+    {confirmed&&!me.allowed.includes('profile')&&<p role="status">{me.age_band==='under14'?'프로필 이용에는 법정대리인 동의가 필요합니다.':'아래 동의 관리에서 프로필 저장·이용에 동의하면 정보를 입력할 수 있어요.'}</p>}
+    {confirmed&&!renew?<button type="button" onClick={()=>{setCancel(false);setRenew(true)}}>모의 인증 다시 하기</button>:
+    <Form label={cancel?'인증 다시 시도':mock?'모의 인증 확인':returned?'인증 결과 확인':'휴대폰 인증 시작'} submit={async data=>{
       const retry=cancel;
       setCancel(false);
-      if(demo)await api('auth/verify_identity',{birth:data.get('birth')});
+      if(mock)await api('auth/verify_identity',{...(me.previewMock?{action:'mock'}:{}),birth:data.get('birth')});
       else{
         if(!returned||retry){
           const request=await api('auth/verify_identity',{action:'start'});
@@ -60,11 +66,12 @@ export function Identity({me,update,demo,returned=false}:Props&{demo:boolean,ret
         if(returned){location.replace('/me');return}
       }
       update(await api<Account>('me'));
+      setRenew(false);
     }}>
-      {demo&&<Field name="birth" label="가상 생년월일 (실제 정보 입력 금지)" type="date"/>}
+      {mock&&<Field name="birth" label="가상 생년월일 (실제 정보 입력 금지)" type="date"/>}
       {cancel&&<p role="status">인증을 취소했어요. 확인 상태는 바뀌지 않았어요.</p>}
-      <button type="button" onClick={()=>setCancel(true)}>인증 취소</button>
-    </Form>
+      <button type="button" onClick={()=>{setCancel(true);setRenew(false)}}>인증 취소</button>
+    </Form>}
   </section>;
 }
 export function ConsentPanel({me,update,demo}:Props&{demo:boolean}){

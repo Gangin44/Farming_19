@@ -19,7 +19,15 @@ export function compareIdentity(payload:unknown,id:string,user:string,key:string
 }
 export async function portone(settings:LiveSettings,user:string,input:unknown){
   const {PORTONE_CHANNEL_KEY:channelKey,PORTONE_STORE_ID:storeId,PORTONE_API_SECRET:secret,SUPABASE_SECRET_KEY:writer}=process.env;
-  if(!channelKey||!storeId||!secret||!writer||process.env.PORTONE_APPROVED!=='yes'||!settings.origin.startsWith('https:'))throw new Failure('unavailable','휴대폰 인증 연결을 확인하고 있어요.');
+  if(settings.previewMock)throw new Failure('forbidden');
+  const approved=process.env.PORTONE_APPROVED==='yes';
+  if(!channelKey||!storeId||!secret||!writer||!approved||!settings.origin.startsWith('https:')){
+    const missing=[!channelKey&&'PORTONE_CHANNEL_KEY',!storeId&&'PORTONE_STORE_ID',!secret&&'PORTONE_API_SECRET',
+      !writer&&'SUPABASE_SECRET_KEY',!approved&&'PORTONE_APPROVED',!settings.origin.startsWith('https:')&&'APP_URL'].filter(Boolean);
+    throw new Failure('unavailable',process.env.VERCEL_ENV==='preview'
+      ?'인증을 시작할 수 없어요. Preview 설정을 확인해 주세요. ('+missing.join(', ')+')'
+      :'휴대폰 인증을 시작할 수 없어요. 운영자에게 문의해 주세요.');
+  }
   const jar=await cookies();
   const {action}=z.strictObject({action:z.enum(['start','finish','cancel'])}).parse(input);
   const sign=(value:string)=>createHmac('sha256',secret).update(`${user}:${settings.policy}:${value}`).digest('hex');

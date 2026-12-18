@@ -18,7 +18,7 @@ export type Profile=z.infer<typeof student>|z.infer<typeof mentor>;
 export type Method='demo_mock'|'provider_test'|'provider_live'|'admin_verified';
 export type Band='under14'|'14plus'|'unknown';
 export type Entry={purpose:Purpose,created_at:string,revoked_at:string|null,guardian_verified_at:string|null,version:string};
-export type Account=Actor & {profile:Profile|null,verification_status:'verified'|'pending'|'rejected'|null,age_band:Band,age_recheck_at:string|null,method:Method|null,history:Entry[],allowed:Purpose[]};
+export type Account=Actor & {previewMock?:true,profile:Profile|null,verification_status:'verified'|'pending'|'rejected'|null,age_band:Band,age_recheck_at:string|null,method:Method|null,history:Entry[],allowed:Purpose[]};
 export const home=(role:Actor['role'])=>role==='student'?'/home':`/${role}`;
 
 export function ageCheck(birth:string,now:Date){

@@ -1,5 +1,10 @@
 # 이어온 개발 인계
 
+## 02 · Vercel Preview 시연 계정 · 2026-12-19
+
+- 팀 main `f3675c9` 기준 `codex/preview-mock-identity`. [설정 순서](PREVIEW_MOCK.md)와 [첫 SQL 오류 진단](../supabase/preview-five-diagnose.sql)을 참고한다. Supabase 로그인 유지, 시연 전용 DB에 학생 2·멘토 2·운영자 1을 등록해 7일간 모의 확인한다. 실사용자 혼용 금지. 동의와 멘토 자격 승인은 별도다.
+- [검증](02.md)에서 인메모리 PostgreSQL 마이그레이션 16개와 초대·인증·철회·만료·키 교체를 확인했다. 분리된 로컬 복사본에서 `npm run check`(단위 66건·빌드) 및 `npm run test:e2e`(33건) 통과. 시험 서버 시작 시 응답 본문까지 대기하고 같은 제목의 일정과 학습 자료 링크를 구분했다. `npm run coverage:plan`은 02 통과 30/34, 모의 2, 차단 2, 전체 통과 213/273이다. 실제 Supabase 계정 상태, Vercel 배포, 포트원 실기기는 미확인이다.
+
 ## Preview 준비 · 운영 반영 전
 
 - 0014 일자 별칭 수정. 기존 0015 DB는 [0016](../supabase/migrations/0016_funding_references.sql)만 추가. [시험 전용 계정](../supabase/preview-only.sql)은 별도 프로젝트 전용. [계약 확인](../supabase/preview-check.sql) 및 [서버 역할 API 확인](../tools/preview-check.mjs)은 담당자가 실행한다. 학생·멘토는 각자 본인인증과 목적별 동의, 멘토는 운영자 심사를 거친다.

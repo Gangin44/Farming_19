@@ -38,6 +38,7 @@
 | APP_MODE=demo | 가상 계정의 demo_mock와 승인 상태 | 로컬 모의 흐름만 허용, 외부 토큰은 발급하지 않는다. |
 | APP_MODE=live, IDENTITY_POLICY=production 또는 정책 기본값 | 양측 모두 서버가 대조한 유효한 provider_live | 실운영 수업. 제공자가 없거나 확인이 없으면 차단한다. |
 | APP_MODE=live, IDENTITY_POLICY=test_only | 분리된 시험 프로젝트에서 사전 허용한 시험 계정 두 개와 각 계정의 provider_test | 전용 시험 방에만 입장한다. 영상 전송과 인증 시험을 따로 기록한다. |
+| 위 시험 환경에서 [Preview 모의 인증](PREVIEW_MOCK.md)을 켠 경우 | Vercel Preview, 초대된 Supabase 사용자, 격리 세션, 서버 키를 모두 확인한다. 모의 결과는 demo_mock로만 표시한다. | 기존 수업 심사를 거쳐 모의 화면만 허용한다. 외부 토큰 발급 및 방 종료 호출을 하지 않는다. |
 
 운영자 확인 admin_verified는 내부 검토 이력만 남기며 단독 입장 권한이 없다. 시험 서버는 운영 DB와 LiveKit 프로젝트를 공유하지 않는다. 서버가 프로젝트·초대 목록·배포 환경을 확인할 수 없으면 차단한다. Vercel Production에서 test_only를 거부한다. 환경 불일치·혼합·미확인·만료·동의 철회·차단 시 토큰과 새 자료 링크를 거부한다. 계정·신청·수업·검증 기록을 같은 환경에 묶고 역할과 환경을 클라이언트가 선택하지 못하게 한다. 이 정책은 팀의 구현 기준이며 실제 승인 여부와 별개다.
 

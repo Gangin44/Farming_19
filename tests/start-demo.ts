@@ -30,8 +30,10 @@ export default async function startDemo(config:FullConfig){
   try{
     for(let i=0;i<100;i++){
       if(server.exitCode!==null)throw Error('시험 서버를 시작하지 못했어요.');
-      const health=await fetch(url.origin+'/api/health',{signal:AbortSignal.timeout(800)}).catch(()=>null);
-      if(health?.ok&&(await health.json()).data?.mode==='demo'){
+      // A cold start may send headers just before the timeout aborts the body.
+      const health=await fetch(url.origin+'/api/health',{signal:AbortSignal.timeout(2000)})
+        .then(response=>response.ok?response.json():null).catch(()=>null);
+      if(health?.data?.mode==='demo'){
         process.env.EEON_TEST_DB=run;
         return stop;
       }

@@ -9,7 +9,9 @@ function required(name:string){
 export function config(req:Request){
   const mode=required('APP_MODE');
   if(mode!=='demo'&&new URL(req.url).pathname==='/api/demo/session')throw new Failure('not_found');
-  const url=new URL(required('APP_URL'));
+  const rawUrl=required('APP_URL');
+  if(!URL.canParse(rawUrl))throw new Failure('unavailable','APP_URL에 전체 주소를 입력해 주세요.');
+  const url=new URL(rawUrl);
   if(process.env.VERCEL&&url.protocol!=='https:')throw new Failure('unavailable');
   if(!['https:','http:'].includes(url.protocol)||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw new Failure('unavailable');
   const origin = req.headers.get('origin');
@@ -29,7 +31,13 @@ export function config(req:Request){
   if(policy==='test_only'&&(process.env.VERCEL_ENV==='production'||process.env.ISOLATED_TEST!=='confirmed'||!process.env.TEST_SUPABASE_URL||!process.env.TEST_LIVEKIT_URL||process.env.TEST_SUPABASE_URL!==process.env.NEXT_PUBLIC_SUPABASE_URL||process.env.TEST_LIVEKIT_URL!==process.env.LIVEKIT_URL))throw new Failure('unavailable');
   const endpoint=required('NEXT_PUBLIC_SUPABASE_URL');
   const key=required('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
-  if(!/^sb_publishable_[\w-]+$/.test(key)||new URL(endpoint).protocol!=='https:') throw new Failure('unavailable');
-  return {mode,endpoint,key,policy,origin:url.origin} as const;
+  if(!/^sb_publishable_[\w-]+$/.test(key)||!URL.canParse(endpoint)||new URL(endpoint).protocol!=='https:') throw new Failure('unavailable');
+  const previewMock=process.env.PREVIEW_MOCK_IDENTITY==='on'&&policy==='test_only'&&
+    process.env.VERCEL==='1'&&process.env.VERCEL_ENV==='preview'&&
+    (process.env.VERCEL_TARGET_ENV??'preview')==='preview';
+  if(previewMock&&!/^[a-f0-9]{64}$/.test(process.env.PREVIEW_MOCK_KEY??'')){
+    throw new Failure('unavailable','Preview 모의 인증용 서버 키를 확인해 주세요.');
+  }
+  return {mode,endpoint,key,policy,origin:url.origin,previewMock} as const;
 }
 export type LiveSettings=Extract<ReturnType<typeof config>,{mode:'live'}>;

@@ -70,6 +70,7 @@ npm.cmd run doctor
 |---|---|
 | APP_MODE · APP_URL | 로컬은 demo와 http://localhost:3000. 01의 DB 적용 후 실연동하려면 live와 실제 접속 주소를 사용한다. 주소 끝에 /를 붙이지 않는다. |
 | IDENTITY_POLICY | 기본 production. test_only는 아래 분리 조건을 만족하는 전용 시험 서버에서만 지정한다. |
+| PREVIEW_MOCK_IDENTITY · PREVIEW_MOCK_KEY | 기본 off. [시연 계정 5개 설정](PREVIEW_MOCK.md)에서만 on과 SQL로 발급한 서버 키를 함께 지정한다. |
 | NEXT_PUBLIC_SUPABASE_URL | [Supabase](https://supabase.com/dashboard) 신규 프로젝트의 Connect 또는 프로젝트 설정에서 Project URL을 복사한다. |
 | NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | 같은 프로젝트의 API Keys에서 sb_publishable_로 시작하는 Publishable key를 쓴다. 기존 anon 키는 이 도구가 받지 않는다. |
 | SUPABASE_SECRET_KEY | 기본은 비움. 승인된 서버 관리 작업이 요구할 때만 Secret key를 설정한다. 일반 조회와 관리자 로그인은 사용자 세션과 RLS를 사용한다. |
